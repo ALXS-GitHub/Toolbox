@@ -103,6 +103,14 @@ An export produces a complete ZIP archive: a consistent copy of the database, on
 without PayLedger), the documents, and a manifest with every file's hash. Import offers three modes: replace, merge, or
 a dry run to see what would change without writing anything, and it takes an automatic backup before starting.
 
+For a copy away from the machine, PayLedger can also keep an **archive** up to date in a folder of my choice, in my case
+one synced by [Proton Drive](/tools/system/productivity/proton-drive), which is end-to-end encrypted. Documents are
+written there readable, sorted by category and year, and moved when I reclassify one; a document deleted in the app is
+set aside, never removed from the archive. The data is backed up next to them when the app opens and before it closes,
+only if something changed, with a rotation that keeps the latest backups and one per month. PayLedger only writes
+files: the upload is done by the sync client. On a new machine, restoring the last backup brings the documents back
+from the archive by themselves.
+
 ## Privacy
 
 The app itself sends nothing: no telemetry, no account, and its only network access is checking for its own updates, through a
@@ -115,5 +123,6 @@ That is the price of the help it brings, and I choose what it sees, request by r
 
 ## Where it stands
 
-PayLedger is at version 0.7 (October 2026) and only runs on Windows for now. It moves in waves, following the tax
-year: the foundations in spring, the tax return in summer, paperwork and payment tracking in the autumn.
+PayLedger is at version 0.8 (December 2026) and only runs on Windows for now. It moves in waves, following the tax
+year: the foundations in spring, the tax return in summer, paperwork and payment tracking in the autumn, the cloud
+archive in winter.

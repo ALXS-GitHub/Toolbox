@@ -109,6 +109,14 @@ PayLedger), les documents, et un manifeste avec l'empreinte de chaque fichier. L
 remplacer, fusionner, ou essayer « à blanc » pour voir ce qui changerait sans rien écrire, et il fait une sauvegarde
 automatique avant de commencer.
 
+Pour une copie hors de la machine, PayLedger peut aussi tenir à jour une **archive** dans un dossier de mon choix, chez
+moi un dossier synchronisé par [Proton Drive](/tools/system/productivity/proton-drive), chiffré de bout en bout. Les
+documents y sont écrits lisibles, rangés par catégorie et par année, et déplacés quand j'en reclasse un ; un document
+supprimé dans l'application est mis de côté, jamais effacé de l'archive. Les données y sont sauvegardées à l'ouverture
+et avant la fermeture de l'application, seulement s'il y a eu un changement, avec une rotation qui garde les dernières
+sauvegardes et une par mois. PayLedger ne fait qu'écrire des fichiers : c'est le client de synchronisation qui envoie.
+Sur une nouvelle machine, restaurer la dernière sauvegarde fait revenir les documents depuis l'archive tout seuls.
+
 ## Confidentialité
 
 L'application elle-même n'envoie rien : pas de télémétrie, pas de compte, et son seul accès réseau est la
@@ -121,6 +129,6 @@ une fiche de paie ou le résultat d'une requête, ces informations sont envoyée
 
 ## Où il en est
 
-PayLedger en est à la version 0.7 (octobre 2026) et ne fonctionne pour l'instant que sous Windows. Il avance par
+PayLedger en est à la version 0.8 (décembre 2026) et ne fonctionne pour l'instant que sous Windows. Il avance par
 vagues, au rythme de l'année fiscale : le socle au printemps, la déclaration en été, l'administratif et le suivi des
-paiements à la rentrée.
+paiements à la rentrée, l'archive dans le cloud en hiver.
