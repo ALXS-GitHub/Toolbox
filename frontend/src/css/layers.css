@@ -1,0 +1,3 @@
+/* Order of the cascade layers, declared before anything else appears: Docusaurus' own styles, then Zinc's.
+   Everything in custom.scss and in the components' modules is unlayered, so it has the last word. */
+@layer docusaurus.infima, docusaurus.theme-common, docusaurus.theme-classic, docusaurus.core, base, components;

@@ -1,47 +1,31 @@
-// Zorg / CortX "Halcyon" tokens, light and dark, used by the mockups.
+// Tokens of the CortX and Zorg mockups. Both apps run on Zinc in its default style, on slate with a teal accent:
+// the neutrals and the state colours are the site's own Zinc tokens, and the teal is what Zinc's theme engine
+// gives for the `teal` preset in each mode.
 :global(:root) {
-  --z-bg: hsl(186 38% 94%);
-  --z-fg: hsl(184 34% 14%);
-  --z-card: #ffffff;
-  --z-primary: #0d9488;
+  --z-bg: var(--bg);
+  --z-fg: var(--text);
+  --z-card: var(--surface);
+  --z-subtle: var(--surface-subtle);
+  --z-muted: var(--surface-muted);
+  --z-muted-fg: var(--text-muted);
+  --z-faint: var(--text-faint);
+  --z-border: var(--border);
+  --z-border-strong: var(--border-strong);
+  --z-primary: #0f766e;
   --z-on-primary: #ffffff;
-  --z-muted: hsl(186 28% 90%);
-  --z-muted-fg: hsl(190 14% 40%);
-  --z-faint: hsl(190 11% 56%);
-  --z-border: hsl(176 67% 18% / 12%);
-  --z-border-strong: hsl(176 67% 18% / 20%);
-  --z-accent: color-mix(in srgb, #0d9488 12%, transparent);
-  --z-open: #2aa6f0;
-  --z-progress: #f0a517;
-  --z-blocked: #fb6f8e;
-  --z-done: #1bb89a;
-  --z-agent: #7c5cf0;
-  --z-sidebar: hsl(0 0% 100% / 55%);
-  --z-shadow: 176 67% 18%;
-  --z-col: color-mix(in srgb, #ffffff 42%, transparent);
+  --z-open: var(--info);
+  --z-progress: var(--warning);
+  --z-blocked: var(--danger);
+  --z-done: var(--success);
+  --z-done-tint: var(--success-tint);
+  --z-agent: #7c3aed;
   --claude-clay: #d97757;
 }
 
 :global([data-theme='dark']) {
-  --z-bg: hsl(196 36% 9%);
-  --z-fg: hsl(180 30% 92%);
-  --z-card: hsl(192 27% 13%);
   --z-primary: #2dd4bf;
-  --z-on-primary: #06231f;
-  --z-muted: hsl(194 26% 16%);
-  --z-muted-fg: hsl(186 16% 64%);
-  --z-faint: hsl(186 12% 46%);
-  --z-border: hsl(173 79% 68% / 12%);
-  --z-border-strong: hsl(173 79% 68% / 22%);
-  --z-accent: color-mix(in srgb, #2dd4bf 16%, transparent);
-  --z-open: #48b9f5;
-  --z-progress: #f5b73a;
-  --z-blocked: #ff8aa0;
-  --z-done: #2dd4bf;
+  --z-on-primary: #001b17;
   --z-agent: #a78bfa;
-  --z-sidebar: hsl(192 46% 10% / 60%);
-  --z-shadow: 196 60% 2%;
-  --z-col: color-mix(in srgb, hsl(192 27% 13%) 42%, transparent);
 }
 
 .claudeMark {
@@ -115,7 +99,7 @@
 }
 
 .prio-1 {
-  color: #6ba0c0;
+  color: var(--z-faint);
 }
 
 .prio-2 {
@@ -123,22 +107,21 @@
 }
 
 .prio-3 {
-  color: #ff8a4c;
+  color: var(--z-blocked);
 }
 
 .chip {
-  --c: #8b5cf6;
+  --c: #7c5cf0;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: var(--chip-size, 10.5px);
-  font-weight: 500;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--c) 72%, var(--z-fg));
-  background: color-mix(in srgb, var(--c) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--c) 36%, var(--z-border));
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: var(--chip-size, 11px);
+  font-weight: 550;
+  line-height: 1.6;
+  color: var(--z-muted-fg);
+  background: var(--z-muted);
 
   &::before {
     content: '';

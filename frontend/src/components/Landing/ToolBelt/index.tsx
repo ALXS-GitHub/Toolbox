@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import {translate} from '@docusaurus/Translate';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
-import {FiArrowRight, FiTerminal} from 'react-icons/fi';
+import {LuArrowRight, LuTerminal} from 'react-icons/lu';
 import {useReveal} from '../useReveal';
 import s from './ToolBelt.module.scss';
 
@@ -118,7 +118,7 @@ function TermDemo(): ReactNode {
 
   const step = steps[i];
   return (
-    <div className={s.term} ref={box} aria-hidden>
+    <div className={s.term} data-theme="dark" ref={box} aria-hidden>
       <div className={s.termBar}>
         <img src={withBaseUrl('/img/landing/cortx.webp')} alt="" width={16} height={16} />
         <b>Terminal</b>
@@ -132,10 +132,10 @@ function TermDemo(): ReactNode {
       </div>
       <div className={s.tabs}>
         <span className={s.tabOn}>
-          <FiTerminal /> pwsh · {step.dir}
+          <LuTerminal /> pwsh · {step.dir}
         </span>
         <span>
-          <FiTerminal /> pwsh · ~
+          <LuTerminal /> pwsh · ~
         </span>
       </div>
       <div className={s.termBody}>
@@ -178,20 +178,22 @@ export default function ToolBelt(): ReactNode {
   return (
     <div ref={ref} className={s.belt}>
       <div className={s.left}>
-        <TermDemo />
+        <div className={s.termSticker}>
+          <TermDemo />
+        </div>
         <div className={s.links}>
-          <Link className={s.link} to="/setup/windows">
-            {translate({id: 'home.tools.link.terminal', message: 'The terminal setup'})} <FiArrowRight />
+          <Link className="zn-btn zn-btn-secondary" to="/setup/windows">
+            {translate({id: 'home.tools.link.terminal', message: 'The terminal setup'})} <LuArrowRight />
           </Link>
-          <Link className={s.link} to="/tools">
-            {translate({id: 'home.tools.link.all', message: 'All the tools'})} <FiArrowRight />
+          <Link className="zn-btn zn-btn-secondary" to="/tools">
+            {translate({id: 'home.tools.link.all', message: 'All the tools'})} <LuArrowRight />
           </Link>
         </div>
       </div>
       <ul className={s.tiles}>
         {tools.map((tool, k) => (
           <li key={tool.key} style={{'--d': `${k * 45}ms`} as React.CSSProperties}>
-            <Link to={tool.to} className={s.tile}>
+            <Link to={tool.to} className={clsx('zn-card is-clickable', s.tile)}>
               <img src={withBaseUrl(`/img/landing/${tool.key}.webp`)} alt="" width={36} height={36} loading="lazy" />
               <span>
                 <b>{tool.name}</b>

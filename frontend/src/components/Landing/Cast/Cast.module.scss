@@ -1,41 +1,28 @@
 @use '../parts/mock' as *;
-
-@mixin reveal($y: 22px, $x: 0px) {
-  opacity: 0;
-  transform: translate($x, $y);
-  transition:
-    opacity 0.7s ease var(--d, 0ms),
-    transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
-
-  [data-in='true'] & {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
+@use '../../../css/sheet' as *;
 
 .grow {
   flex: 1;
 }
 
-.mono {
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.85em;
-  color: var(--z-faint);
+// ── Rows: one sheet per piece ───────────────────────────────────────────────────────────────────
+.row,
+.harness {
+  margin-bottom: 30px;
+  padding: 3rem clamp(1.4rem, 4vw, 3.4rem);
+
+  @include sheet;
+
+  // back to the quiet greys of a white sheet (the board raises them)
+  --text-muted: var(--st-texte-doux);
+  --text-faint: var(--st-texte-faible);
 }
 
-// ── Rows ─────────────────────────────────────────────────────────────────────────────────────────
 .row {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  padding: 3.5rem 0;
+  gap: clamp(2rem, 4.5vw, 4rem);
 }
 
 .flip {
@@ -53,28 +40,25 @@
 .kicker {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ifm-color-primary-darkest);
+  gap: 15px;
 
   img {
-    border-radius: 10px;
-    box-shadow: 0 6px 16px -8px rgb(0 0 0 / 40%);
+    border-radius: var(--radius-sm);
+    rotate: -4deg;
+
+    @include sticker(4px);
+  }
+
+  span {
+    margin: 0;
   }
 }
 
-:global([data-theme='dark']) .kicker {
-  color: var(--ifm-color-primary);
-}
-
 .name {
-  margin: 0.9rem 0 0.6rem;
-  font-size: clamp(2rem, 3.6vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  margin: 1.2rem 0 0.6rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 850;
+  letter-spacing: -0.03em;
   line-height: 1.05;
 }
 
@@ -82,13 +66,13 @@
   margin: 0 0 1.4rem;
   font-size: 1.08rem;
   line-height: 1.6;
-  color: var(--ifm-color-emphasis-800);
+  color: var(--text-soft);
 }
 
 .facts {
   display: grid;
-  gap: 0.8rem;
-  margin: 0 0 1.6rem;
+  gap: 0.85rem;
+  margin: 0 0 1.8rem;
   padding: 0;
   list-style: none;
   // The list itself is revealed item by item.
@@ -98,66 +82,42 @@
   li {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
-    font-size: 0.97rem;
+    gap: 13px;
+    font-size: 0.98rem;
     line-height: 1.5;
-    color: var(--ifm-color-emphasis-800);
+    color: var(--text-soft);
 
     @include reveal(14px);
   }
 }
 
-.factIcon {
+.factIcon,
+.skillIcon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 10px;
-  font-size: 1rem;
-  color: var(--ifm-color-primary-darkest);
-  background: var(--tb-hero-glow);
+  color: var(--st-icone-active);
+  background: var(--st-actif);
 }
 
-:global([data-theme='dark']) .factIcon {
-  color: var(--ifm-color-primary);
+.factIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 16px;
 }
 
-.links {
+.links,
+.harnessLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ifm-font-color-base);
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-
-  svg {
-    transition: transform 0.2s ease;
-  }
-
-  &:hover {
-    text-decoration: none;
-    color: var(--ifm-font-color-base);
-    border-color: var(--ifm-color-primary);
-    background: var(--tb-hero-glow);
-
-    svg {
-      transform: translateX(3px);
-    }
-  }
+  gap: 14px;
 }
 
 .visual {
+  // edge of the dark cards lying over a mockup
+  --cut: light-dark(var(--surface), var(--text));
+
   position: relative;
   min-width: 0;
 
@@ -172,18 +132,19 @@
   }
 }
 
-// ── Shared: terminals as CortX draws them (Halcyon Dark theme, JetBrains Mono) ────────────────────
+// ── Shared: terminals as CortX draws them (Zinc, on its deepest plane) ──────────────────────────
+// The cards carry `data-theme="dark"`: their tokens are Zinc's dark ones, whatever the theme of the site.
 .termHead {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 28px;
+  height: 29px;
   padding: 0 12px;
-  border-bottom: 1px solid rgb(124 235 222 / 10%);
-  background: #122226;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
   font-family: $f-mono;
   font-size: 10.5px;
-  color: #95afb2;
+  color: var(--text-muted);
 }
 
 .termDots {
@@ -194,7 +155,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #2a3b3f;
+    background: var(--border-strong);
   }
 }
 
@@ -206,48 +167,45 @@
   font-family: $f-mono;
   font-size: 11px;
   line-height: 1.6;
-  color: #c9d8d8;
+  color: var(--text-soft);
   white-space: pre;
   overflow: hidden;
 
   b {
     font-weight: 600;
-    color: #e5f1f1;
+    color: var(--text);
   }
 }
 
 .tPrompt {
-  color: #48b9f5;
+  color: var(--info);
 }
 
-.tBranch {
-  color: #2dd4bf;
-}
-
+.tBranch,
 .tArrow {
-  color: #2dd4bf;
+  color: var(--code-type);
 }
 
 .tDim {
-  color: #678183;
+  color: var(--text-faint);
 }
 
 .tWork {
-  color: #a78bfa;
+  color: var(--code-keyword);
 }
 
 .tWait {
-  color: #f5b73a;
+  color: var(--code-string);
 }
 
 // A dark terminal card floating over a mockup, revealed after it.
 @mixin term-card($delay) {
   position: absolute;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid rgb(124 235 222 / 18%);
-  background: #0f1b1f;
-  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 60%), 0 10px 24px -14px rgb(0 0 0 / 50%);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text);
+  box-shadow: 0 0 0 3px var(--cut), 0 10px 16px 3px color-mix(in srgb, #000 26%, transparent);
   transform: translateY(16px);
   opacity: 0;
   transition:
@@ -266,7 +224,7 @@
   }
 }
 
-// ── CortX: the main window (Halcyon) ──────────────────────────────────────────────────────────────
+// ── CortX: the main window (Zinc, Panneau) ──────────────────────────────────────────────────────────────
 .cxStack {
   position: relative;
   padding-bottom: 6.6rem;
@@ -274,14 +232,9 @@
 
 .cxWin {
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--z-border-strong);
-  background:
-    radial-gradient(60% 50% at 12% 0%, color-mix(in srgb, var(--z-primary) 16%, transparent), transparent 70%),
-    radial-gradient(55% 50% at 100% 28%, color-mix(in srgb, var(--z-blocked) 13%, transparent), transparent 70%),
-    radial-gradient(50% 60% at 72% 100%, color-mix(in srgb, var(--z-open) 11%, transparent), transparent 70%),
-    var(--z-bg);
-  box-shadow: 0 12px 28px -12px hsl(var(--z-shadow) / 20%), 0 28px 60px -20px hsl(var(--z-shadow) / 30%);
+  border-radius: var(--radius-md);
+  background: var(--z-bg);
+  @include sticker(9px);
   color: var(--z-fg);
   font-family: $f-ui;
   font-size: 12.5px;
@@ -293,8 +246,6 @@
   gap: 8px;
   height: 36px;
   padding-left: 12px;
-  border-bottom: 1px solid var(--z-border);
-  background: color-mix(in srgb, var(--z-card) 82%, transparent);
 
   img {
     border-radius: 4px;
@@ -312,7 +263,7 @@
 .cxVersion {
   font-family: $f-mono;
   font-size: 10px;
-  color: color-mix(in srgb, var(--z-muted-fg) 60%, transparent);
+  color: var(--z-faint);
 }
 
 .cxSearch {
@@ -325,7 +276,7 @@
   padding: 0 4px 0 10px;
   border-radius: 999px;
   border: 1px solid var(--z-border);
-  background: color-mix(in srgb, var(--z-card) 50%, transparent);
+  background: var(--z-card);
   font-size: 11px;
   color: var(--z-faint);
 
@@ -338,9 +289,9 @@
 
   kbd {
     padding: 1px 5px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid var(--z-border);
-    background: var(--z-card);
+    background: var(--z-muted);
     box-shadow: none;
     font-family: $f-ui;
     font-size: 9.5px;
@@ -391,9 +342,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px 8px;
-  border-right: 1px solid var(--z-border);
-  background: var(--z-sidebar);
+  padding: 4px 8px 10px;
 }
 
 .eyebrow {
@@ -415,7 +364,7 @@
   gap: 9px;
   height: 30px;
   padding: 0 9px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 12.5px;
   color: var(--z-muted-fg);
 
@@ -430,9 +379,8 @@
     align-items: center;
     height: 15px;
     padding: 0 5px;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--z-primary) 45%, transparent);
-    background: var(--z-accent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--z-primary) 13%, transparent);
     font-size: 8.5px;
     font-style: normal;
     font-weight: 700;
@@ -443,7 +391,8 @@
 }
 
 .navOn {
-  background: var(--z-accent);
+  background: var(--z-card);
+  box-shadow: 0 0 0 1px var(--z-border), var(--shadow-sm);
   font-weight: 550;
   color: var(--z-fg);
 
@@ -518,7 +467,12 @@
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  margin: 0 6px 6px 0;
   padding: 14px 16px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--z-border);
+  background: var(--z-card);
+  box-shadow: var(--shadow-sm);
 }
 
 .cxHead {
@@ -569,7 +523,7 @@
   flex: none;
   height: 26px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -582,15 +536,14 @@
 
 .btnOutline {
   border: 1px solid var(--z-border-strong);
-  background: color-mix(in srgb, var(--z-card) 60%, transparent);
+  background: var(--z-card);
   color: var(--z-fg);
 }
 
 .btnPrimary,
 .btnStart {
   background: var(--z-primary);
-  color: var(--z-on-primary, #ffffff);
-  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--z-primary) 70%, transparent);
+  color: var(--z-on-primary);
 }
 
 .btnStop {
@@ -600,32 +553,26 @@
 
 .cxTabs {
   display: flex;
-  gap: 16px;
+  align-self: flex-start;
+  gap: 2px;
   margin-bottom: 2px;
-  border-bottom: 1px solid var(--z-border);
-  font-size: 12px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--z-muted);
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--z-muted-fg);
 
   span {
-    padding: 4px 0 8px;
+    padding: 2px 9px;
+    border-radius: 5px;
   }
 }
 
-.tabOn {
-  position: relative;
-  font-weight: 600;
+.cxTabs .tabOn {
+  background: var(--z-card);
+  box-shadow: 0 0 0 1px var(--z-border), var(--shadow-sm);
   color: var(--z-fg);
-
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    border-radius: 2px 2px 0 0;
-    background: var(--z-primary);
-  }
 }
 
 .svc {
@@ -634,10 +581,9 @@
   align-items: center;
   gap: 11px;
   padding: 9px 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--z-border);
-  background: var(--z-card);
-  box-shadow: 0 1px 2px hsl(var(--z-shadow) / 6%), 0 6px 16px -10px hsl(var(--z-shadow) / 22%);
+  background: var(--z-subtle);
 }
 
 .swatch {
@@ -645,7 +591,7 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
+  border-radius: 7px;
   color: #ffffff;
 
   svg {
@@ -774,7 +720,7 @@
   @include term-card(1.6s);
 }
 
-// ── Zorg: the ticket detail (Halcyon) ─────────────────────────────────────────────────────────────
+// ── Zorg: the ticket detail (Zinc, Panneau) ─────────────────────────────────────────────────────────────
 .zStack {
   position: relative;
   padding: 2.4rem 0 8.4rem 1.5rem;
@@ -783,15 +729,12 @@
 .zModal {
   position: relative;
   padding: 18px 20px 20px;
-  border-radius: 22px;
-  border: 1px solid var(--z-border-strong);
-  background:
-    radial-gradient(22rem 12rem at 100% 0%, color-mix(in srgb, var(--z-primary) 10%, transparent), transparent 70%),
-    color-mix(in srgb, var(--z-card) 92%, var(--z-bg));
+  border-radius: var(--radius-md);
+  background: var(--z-card);
   color: var(--z-fg);
   font-family: $f-ui;
   font-size: 12.5px;
-  box-shadow: 0 12px 28px -12px hsl(var(--z-shadow) / 20%), 0 28px 60px -20px hsl(var(--z-shadow) / 30%);
+  @include sticker(9px);
 }
 
 .zClose {
@@ -802,8 +745,8 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--z-muted) 80%, transparent);
+  border-radius: 6px;
+  background: var(--z-muted);
   color: var(--z-muted-fg);
 
   svg {
@@ -880,9 +823,9 @@
   align-self: stretch;
   margin: 0;
   padding: 8px 11px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--z-border);
-  background: color-mix(in srgb, var(--z-card) 40%, transparent);
+  background: var(--z-subtle);
   font-size: 12.5px;
   line-height: 1.5;
 }
@@ -939,9 +882,9 @@
 .zComment {
   align-self: stretch;
   padding: 8px 11px 9px;
-  border-radius: 13px;
+  border-radius: 8px;
   border: 1px solid var(--z-border);
-  background: color-mix(in srgb, var(--z-card) 50%, transparent);
+  background: var(--z-subtle);
   font-size: 12px;
   line-height: 1.5;
 
@@ -992,9 +935,9 @@
   gap: 8px;
   height: 32px;
   padding: 0 10px;
-  border-radius: 10px;
-  border: 1px solid var(--z-border);
-  background: color-mix(in srgb, var(--z-card) 60%, transparent);
+  border-radius: 6px;
+  border: 1px solid var(--z-border-strong);
+  background: var(--z-card);
   font-size: 12.5px;
   font-weight: 500;
 }
@@ -1027,13 +970,13 @@
   align-items: center;
   gap: 8px;
   padding: 7px 13px 7px 10px;
-  border-radius: 999px;
-  border: 1px solid #3d3d3a;
-  background: #262624;
+  z-index: 1;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
   font-family: $f-ui;
   font-size: 11.5px;
-  color: #c2c0b6;
-  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 55%);
+  color: var(--text-soft);
+  box-shadow: 0 0 0 3px var(--cut), 0 8px 14px 2px color-mix(in srgb, #000 24%, transparent);
   transform: translateY(-10px);
   opacity: 0;
   transition:
@@ -1046,7 +989,7 @@
   }
 
   b {
-    color: #faf9f5;
+    color: var(--text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1057,10 +1000,6 @@
 }
 
 // ── Harness bento ────────────────────────────────────────────────────────────────────────────────
-.harness {
-  padding: 3.5rem 0 1rem;
-}
-
 .harnessHead {
   max-width: 46rem;
 
@@ -1072,30 +1011,27 @@
 .bento {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 22px;
   margin-top: 2rem;
 }
 
 .tile {
   position: relative;
-  overflow: hidden;
-  padding: 1.4rem;
-  border-radius: 20px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background: var(--ifm-background-surface-color);
+  gap: 0;
+  padding: 22px;
 
   h4 {
     margin: 0 0 0.4rem;
     font-size: 1.12rem;
-    font-weight: 750;
+    font-weight: 800;
     letter-spacing: -0.015em;
   }
 
   p {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: 0.93rem;
     line-height: 1.55;
-    color: var(--ifm-color-emphasis-700);
+    color: var(--text-muted);
   }
 
   @include reveal(26px);
@@ -1109,9 +1045,7 @@
 .tileStatus {
   grid-column: span 6;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
-  align-items: center;
-  gap: 1.5rem;
+  gap: 18px;
 }
 
 .tileSmall {
@@ -1130,9 +1064,9 @@
     align-items: center;
     gap: 10px;
     padding: 7px 10px;
-    border-radius: 11px;
-    border: 1px solid var(--ifm-color-emphasis-200);
-    background: var(--ifm-background-color);
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
 
     @include reveal(0, -12px);
   }
@@ -1149,19 +1083,15 @@
     font-size: 0.75rem;
     font-style: normal;
     font-weight: 600;
-    color: var(--ifm-color-emphasis-600);
+    color: var(--text-muted);
   }
 }
 
 .skillIcon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 25px;
+  height: 25px;
   border-radius: 7px;
   font-size: 13px;
-  color: #1a1300;
-  background: var(--ifm-color-primary-lighter);
 }
 
 .gates {
@@ -1178,9 +1108,9 @@
     align-items: center;
     gap: 10px;
     padding: 8px 10px;
-    border-radius: 11px;
-    border: 1px solid var(--ifm-color-emphasis-200);
-    background: var(--ifm-background-color);
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
     font-size: 0.85rem;
 
     @include reveal(0, 12px);
@@ -1190,66 +1120,50 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 1px 8px;
-    border: 0;
-    border-radius: 999px;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     white-space: nowrap;
   }
 }
 
 .gateStep {
-  font-family: var(--ifm-font-family-monospace);
+  font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-600);
+  color: var(--text-muted);
 }
 
 .gateName {
   font-weight: 650;
 }
 
-.bad {
-  color: #c2410c;
-  background: rgb(251 93 107 / 14%);
-}
-
-.good {
-  color: var(--tb-green);
-  background: var(--tb-green-bg);
-}
-
-:global([data-theme='dark']) .bad {
-  color: #ff9aa5;
-}
-
 .statusDemo {
   overflow: hidden;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: #1f1f22;
-  color: #d4d4d8;
-  font-family: var(--ifm-font-family-monospace);
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.7;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+  box-shadow: 0 0 0 1px var(--border);
 
   i {
     font-style: normal;
-    color: rgb(255 255 255 / 35%);
+    color: var(--border-control);
   }
 
   em {
     font-style: normal;
-    color: #71717a;
+    color: var(--text-faint);
   }
 }
 
 .sdPrompt {
   margin-bottom: 4px;
-  color: #71717a;
+  color: var(--text-faint);
 
   span {
-    color: #60a5fa;
+    color: var(--info);
   }
 }
 
@@ -1260,35 +1174,35 @@
 }
 
 .c1 {
-  color: #60a5fa;
+  color: var(--info);
 }
 
 .c2 {
-  color: #9ece6a;
+  color: var(--success);
 
   b {
-    color: #f5b73a;
+    color: var(--accent);
   }
 }
 
 .c3 {
-  color: #c792ea;
+  color: var(--code-keyword);
 }
 
 .c4 {
-  color: #f5b73a;
+  color: var(--accent);
 }
 
 .c5 {
-  color: #9ece6a;
+  color: var(--success);
 }
 
 .c6 {
-  color: #f87171;
+  color: var(--danger);
 }
 
 .c7 {
-  color: #fb923c;
+  color: var(--warning);
 }
 
 .sdBar {
@@ -1298,12 +1212,12 @@
   height: 10px;
   overflow: hidden;
   vertical-align: middle;
-  background: repeating-linear-gradient(135deg, rgb(158 206 106 / 30%) 0 2px, transparent 2px 4px);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--success) 32%, transparent) 0 2px, transparent 2px 4px);
 
   span {
     position: absolute;
     inset: 0;
-    background: #5f8f3f;
+    background: color-mix(in srgb, var(--success) 62%, var(--surface-sunken));
     transform: scaleX(0.04);
     transform-origin: 0 50%;
     transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
@@ -1327,23 +1241,23 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background: var(--ifm-background-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--text);
 }
 
 .duoCodex {
-  font-family: var(--ifm-font-family-monospace);
+  font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 800;
-  color: #2aa6f0;
+  color: var(--info);
 }
 
 .duoLink {
   position: relative;
   width: 64px;
   height: 2px;
-  background: repeating-linear-gradient(90deg, var(--ifm-color-emphasis-400) 0 5px, transparent 5px 9px);
+  background: repeating-linear-gradient(90deg, var(--text) 0 5px, transparent 5px 9px);
 
   &::after {
     content: '';
@@ -1353,7 +1267,8 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--ifm-color-primary);
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--text);
     animation: shuttle 2.4s ease-in-out infinite alternate;
   }
 }
@@ -1371,9 +1286,9 @@
   margin-bottom: 1rem;
   padding: 0 0 10px;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background: var(--ifm-background-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--text);
 }
 
 .browserBar {
@@ -1381,15 +1296,15 @@
   align-items: center;
   gap: 5px;
   padding: 6px 9px;
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  border-bottom: 2px solid var(--text);
   font-size: 10.5px;
-  color: var(--ifm-color-emphasis-600);
+  color: var(--text-muted);
 
   i {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--ifm-color-emphasis-300);
+    background: var(--border-strong);
   }
 
   span {
@@ -1401,7 +1316,7 @@
   height: 9px;
   margin: 0 12px;
   border-radius: 4px;
-  background: var(--ifm-color-emphasis-200);
+  background: var(--border);
 
   &:nth-of-type(3) {
     width: 60%;
@@ -1415,18 +1330,19 @@
   gap: 5px;
   margin-right: 12px;
   padding: 3px 10px;
-  border-radius: 8px;
+  border-radius: 7px;
   font-size: 11px;
-  font-weight: 650;
-  color: #fff;
-  background: #2563eb;
+  font-weight: 700;
+  color: var(--st-sur-actif);
+  background: var(--st-actif);
+
+  svg {
+    color: var(--st-icone-active);
+  }
 }
 
 .harnessLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 // ── Responsive ───────────────────────────────────────────────────────────────────────────────────
@@ -1435,7 +1351,7 @@
   .flip {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    padding: 2.5rem 0;
+    padding: 2.2rem clamp(1.2rem, 5vw, 2.4rem);
   }
 
   .flip .text {
@@ -1448,9 +1364,6 @@
     grid-column: span 6;
   }
 
-  .tileStatus {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 600px) {

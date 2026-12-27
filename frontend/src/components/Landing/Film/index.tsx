@@ -9,7 +9,7 @@ import clsx from 'clsx';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {translate} from '@docusaurus/Translate';
-import {FiArrowDown, FiPause, FiPlay, FiVolume2, FiVolumeX} from 'react-icons/fi';
+import {LuArrowDown, LuPause, LuPlay, LuVolume2, LuVolumeX} from 'react-icons/lu';
 import timing from './captions.json';
 import s from './Film.module.scss';
 
@@ -237,31 +237,31 @@ export default function Film(): ReactNode {
 
       {!playing && (still || started) && (
         <button type="button" className={s.bigPlay} onClick={toggle} aria-label={translate({id: 'home.film.play', message: 'Play'})}>
-          <FiPlay />
+          <LuPlay />
         </button>
       )}
 
-      <div className={s.controls}>
+      <div className={s.controls} data-theme="dark">
         <button
           type="button"
-          className={s.ctl}
+          className="zn-btn zn-btn-secondary zn-btn-icon"
           onClick={toggleSound}
           aria-pressed={!muted}
           aria-label={muted ? translate({id: 'home.film.soundOn', message: 'Turn the sound on'}) : translate({id: 'home.film.soundOff', message: 'Turn the sound off'})}>
-          {muted ? <FiVolumeX /> : <FiVolume2 />}
+          {muted ? <LuVolumeX /> : <LuVolume2 />}
         </button>
         <button
           type="button"
-          className={s.ctl}
+          className="zn-btn zn-btn-secondary zn-btn-icon"
           onClick={toggle}
           aria-label={playing ? translate({id: 'home.film.pause', message: 'Pause'}) : translate({id: 'home.film.play', message: 'Play'})}>
-          {playing ? <FiPause /> : <FiPlay />}
+          {playing ? <LuPause /> : <LuPlay />}
         </button>
       </div>
 
-      <button type="button" className={s.scroll} onClick={next}>
+      <button type="button" className={clsx('zn-btn zn-btn-secondary', s.scroll)} data-theme="dark" onClick={next}>
         <span>{translate({id: 'home.film.scroll', message: 'The rest of the site'})}</span>
-        <FiArrowDown aria-hidden />
+        <LuArrowDown aria-hidden />
       </button>
     </section>
   );

@@ -1,3 +1,5 @@
+@use '../../../css/sheet' as *;
+
 // The mockups are sized in em against a font size tied to the card width (container query units),
 // so each one scales as a whole with its card.
 
@@ -8,43 +10,23 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 26px;
+}
+
+.item {
+  @include reveal(28px);
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background: var(--ifm-background-surface-color);
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.7s ease var(--d),
-    transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d),
-    border-color 0.2s ease,
-    box-shadow 0.25s ease;
-
-  [data-in='true'] & {
-    opacity: 1;
-    transform: none;
-  }
-
-  &:hover {
-    border-color: var(--ifm-color-emphasis-300);
-    box-shadow: 0 24px 50px -28px rgb(0 0 0 / 40%);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    opacity: 1;
-    transform: none;
-  }
+  position: relative;
+  gap: 0;
+  height: 100%;
+  padding: 0;
 }
 
 .cover {
   display: block;
-  padding: 0.6rem 0.6rem 0;
+  padding: 10px 10px 0;
 }
 
 .mockArea {
@@ -52,7 +34,7 @@
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 9px;
   container-type: inline-size;
 }
 
@@ -72,15 +54,15 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 10px;
   flex: 1;
-  padding: 1rem 1.15rem 1.15rem;
+  padding: 16px 18px 18px;
 }
 
 .head {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 11px;
 
   img {
     border-radius: 9px;
@@ -89,72 +71,48 @@
 
 .name {
   font-size: 1.1rem;
-  font-weight: 750;
+  font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--ifm-font-color-base);
+  color: var(--text);
 
   &:hover {
-    color: var(--ifm-font-color-base);
+    color: var(--text);
+    text-decoration: none;
   }
 
+  // the whole card is clickable
   &::after {
-    // the whole title area is clickable
     content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
   }
 }
 
 .status {
   margin-left: auto;
-  padding: 0.05rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  font-size: 0.72rem;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.status-active {
-  color: var(--tb-green);
-  border-color: var(--tb-green-border);
-  background: var(--tb-green-bg);
-}
-
-.status-paused {
-  color: var(--tb-amber);
-  border-color: var(--tb-amber-border);
-  background: var(--tb-amber-bg);
 }
 
 .line {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   line-height: 1.55;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--text-muted);
 }
 
 .foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 7px;
   margin-top: auto;
+  padding-top: 4px;
 }
 
-.tag {
-  padding: 0.05rem 0.55rem;
-  border-radius: 7px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--ifm-color-emphasis-700);
-  background: var(--ifm-color-emphasis-100);
-}
-
+// above the link that covers the card
 .ext {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.84rem;
-  font-weight: 650;
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 996px) {

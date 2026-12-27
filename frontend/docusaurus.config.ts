@@ -1,4 +1,3 @@
-import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import redirects from './redirects.json';
@@ -58,7 +57,8 @@ const config: Config = {
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.scss',
+          // the order matters: layers, then Zinc, then what the site adds to it
+          customCss: ['./src/css/layers.css', './src/css/zinc.css', './src/css/custom.scss'],
         },
       } satisfies Preset.Options,
     ],
@@ -114,7 +114,7 @@ const config: Config = {
         {
           href: 'https://github.com/ALXS-GitHub/Toolbox',
           position: 'right',
-          className: 'header-github-link',
+          className: 'header-github-link zn-btn zn-btn-secondary zn-btn-icon',
           'aria-label': 'GitHub',
         },
       ],
@@ -149,8 +149,9 @@ const config: Config = {
       copyright: `© ${new Date().getFullYear()} ALXS · Built with Docusaurus`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      // no theme: tokens only get their classes, and Zinc colours them (.zn-code .token.*) in light and dark
+      theme: {plain: {}, styles: []},
+      darkTheme: {plain: {}, styles: []},
       additionalLanguages: ['bash', 'powershell', 'json', 'toml', 'lua', 'rust', 'python', 'go'],
     },
   } satisfies Preset.ThemeConfig,

@@ -8,31 +8,31 @@ import Link from '@docusaurus/Link';
 import {translate} from '@docusaurus/Translate';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import {
-  FiArrowRight,
-  FiBox,
-  FiCheck,
-  FiClock,
-  FiFlag,
-  FiSearch,
-  FiCode,
-  FiCpu,
-  FiExternalLink,
-  FiFileText,
-  FiFolder,
-  FiGitCommit,
-  FiGlobe,
-  FiLayers,
-  FiLock,
-  FiMessageSquare,
-  FiPlay,
-  FiShield,
-  FiSmartphone,
-  FiSquare,
-  FiTerminal,
-  FiTool,
-  FiX,
-  FiZap,
-} from 'react-icons/fi';
+  LuArrowRight,
+  LuBox,
+  LuCheck,
+  LuClock,
+  LuFlag,
+  LuSearch,
+  LuCode,
+  LuBot,
+  LuExternalLink,
+  LuFileText,
+  LuFolder,
+  LuGitCommitHorizontal,
+  LuGlobe,
+  LuLayers,
+  LuLock,
+  LuMessageSquare,
+  LuPlay,
+  LuShieldCheck,
+  LuSmartphone,
+  LuSquare,
+  LuTerminal,
+  LuWrench,
+  LuX,
+  LuZap,
+} from 'react-icons/lu';
 import {Avatar, ClaudeMark, Chip, Priority, StatusDot} from '../parts';
 import {useReveal} from '../useReveal';
 import s from './Cast.module.scss';
@@ -62,11 +62,11 @@ function Row({
 }): ReactNode {
   const ref = useReveal<HTMLDivElement>(0.2);
   return (
-    <div ref={ref} className={clsx(s.row, flip && s.flip)} id={id}>
+    <div ref={ref} className={clsx(s.row, flip && s.flip)} id={id} data-style="autocollant" data-intensity="doux">
       <div className={s.text}>
         <div className={s.kicker}>
           <img src={logo} alt="" width={36} height={36} />
-          <span>{kicker}</span>
+          <span className="zn-kicker">{kicker}</span>
         </div>
         <h3 className={s.name}>{name}</h3>
         <p className={s.lead}>{lead}</p>
@@ -81,12 +81,12 @@ function Row({
         <div className={s.links}>
           {links.map((l) =>
             l.external ? (
-              <a key={l.to} className={s.link} href={l.to} target="_blank" rel="noopener noreferrer">
-                {l.label} <FiExternalLink />
+              <a key={l.to} className="zn-btn zn-btn-secondary" href={l.to} target="_blank" rel="noopener noreferrer">
+                {l.label} <LuExternalLink />
               </a>
             ) : (
-              <Link key={l.to} className={s.link} to={l.to}>
-                {l.label} <FiArrowRight />
+              <Link key={l.to} className="zn-btn zn-btn-secondary" to={l.to}>
+                {l.label} <LuArrowRight />
               </Link>
             ),
           )}
@@ -114,7 +114,7 @@ function CortxWindow({img}: {img: (p: string) => string}): ReactNode {
           <span className={s.cxAppName}>CortX</span>
           <span className={s.cxVersion}>v0.15.10</span>
           <span className={s.cxSearch}>
-            <FiSearch />
+            <LuSearch />
             <span>Search projects, scripts, tools…</span>
             <kbd>Ctrl K</kbd>
           </span>
@@ -128,23 +128,23 @@ function CortxWindow({img}: {img: (p: string) => string}): ReactNode {
           <aside className={s.cxSide}>
             <span className={s.eyebrow}>Workspace</span>
             <span className={clsx(s.nav, s.navOn)}>
-              <FiFolder /> {translate({id: 'home.cast.cortx.nav.projects', message: 'Projects'})}
+              <LuFolder /> {translate({id: 'home.cast.cortx.nav.projects', message: 'Projects'})}
             </span>
             <span className={s.nav}>
-              <FiFileText /> Scripts
+              <LuFileText /> Scripts
             </span>
             <span className={s.nav}>
-              <FiCpu /> Agents <em>Beta</em>
+              <LuBot /> Agents <em>Beta</em>
             </span>
             <span className={s.eyebrow}>Library</span>
             <span className={s.nav}>
-              <FiTool /> {translate({id: 'home.cast.cortx.nav.tools', message: 'Tools'})}
+              <LuWrench /> {translate({id: 'home.cast.cortx.nav.tools', message: 'Tools'})}
             </span>
             <span className={s.nav}>
-              <FiBox /> Apps
+              <LuBox /> Apps
             </span>
             <span className={s.nav}>
-              <FiTerminal /> Shell Config
+              <LuTerminal /> Shell Config
             </span>
             <span className={s.eyebrow}>Activity</span>
             <span className={s.runningPill}>
@@ -160,10 +160,10 @@ function CortxWindow({img}: {img: (p: string) => string}): ReactNode {
               </span>
               <span className={s.grow} />
               <span className={s.btnOutline}>
-                <FiCode /> VSCode
+                <LuCode /> VSCode
               </span>
               <span className={s.btnPrimary}>
-                <FiPlay /> Start all
+                <LuPlay /> Start all
               </span>
             </div>
             <div className={s.cxTabs}>
@@ -175,7 +175,7 @@ function CortxWindow({img}: {img: (p: string) => string}): ReactNode {
             {services.map((sv, i) => (
               <div key={sv.name} className={clsx(s.svc, sv.starts && s.svcStarts)} style={{'--d': `${700 + i * 650}ms`} as React.CSSProperties}>
                 <span className={s.swatch} style={{background: sv.color}}>
-                  <FiTerminal />
+                  <LuTerminal />
                 </span>
                 <span className={s.svcBody}>
                   <span className={s.svcName}>
@@ -192,10 +192,10 @@ function CortxWindow({img}: {img: (p: string) => string}): ReactNode {
                 </span>
                 <span className={s.svcBtns}>
                   <span className={s.btnStart}>
-                    <FiPlay /> Start
+                    <LuPlay /> Start
                   </span>
                   <span className={s.btnStop}>
-                    <FiSquare /> Stop
+                    <LuSquare /> Stop
                   </span>
                 </span>
               </div>
@@ -203,7 +203,7 @@ function CortxWindow({img}: {img: (p: string) => string}): ReactNode {
           </div>
         </div>
       </div>
-      <div className={s.agentsCard}>
+      <div className={s.agentsCard} data-theme="dark">
         <div className={s.termHead}>
           <span className={s.termDots}>
             <i />
@@ -238,7 +238,7 @@ function ZorgTicket(): ReactNode {
     <div className={s.zStack}>
       <div className={s.zModal}>
         <span className={s.zClose}>
-          <FiX />
+          <LuX />
         </span>
         <div className={s.zCrumb}>
           <code>#ZORG-128</code>
@@ -273,10 +273,10 @@ function ZorgTicket(): ReactNode {
               </li>
             </ul>
             <div className={s.zSection}>
-              <FiMessageSquare /> {translate({id: 'home.cast.zorg.activity', message: 'Comments & activity'})}
+              <LuMessageSquare /> {translate({id: 'home.cast.zorg.activity', message: 'Comments & activity'})}
             </div>
             <div className={s.zActivity} style={{'--d': '300ms'} as React.CSSProperties}>
-              <FiClock /> <b>Claude</b> · {statusLabel} → In progress · {today}
+              <LuClock /> <b>Claude</b> · {statusLabel} → In progress · {today}
             </div>
             <div className={s.zComment} style={{'--d': '650ms'} as React.CSSProperties}>
               <div className={s.zCommentHead}>
@@ -290,7 +290,7 @@ function ZorgTicket(): ReactNode {
               })}
             </div>
             <div className={s.zActivity} style={{'--d': '1000ms'} as React.CSSProperties}>
-              <FiClock /> <b>Claude</b> · {statusLabel} → {done} · {today}
+              <LuClock /> <b>Claude</b> · {statusLabel} → {done} · {today}
             </div>
           </div>
           <div className={s.zProps}>
@@ -312,12 +312,12 @@ function ZorgTicket(): ReactNode {
             </span>
             <span className={s.zLabel}>{translate({id: 'home.cast.zorg.prop.version', message: 'Version'})}</span>
             <span className={s.zValue}>
-              <FiFlag className={s.zIcon} /> v0.9
+              <LuFlag className={s.zIcon} /> v0.9
             </span>
           </div>
         </div>
       </div>
-      <div className={s.cliCard}>
+      <div className={s.cliCard} data-theme="dark">
         <div className={s.termHead}>
           <span className={s.termDots}>
             <i />
@@ -338,7 +338,7 @@ function ZorgTicket(): ReactNode {
           <span className={s.tDim}>{'  — Claude · 2026-10-04 20:05'}</span>
         </pre>
       </div>
-      <div className={s.mcpChip}>
+      <div className={s.mcpChip} data-theme="dark">
         <ClaudeMark size={14} />
         <span>
           <b>claude.ai</b> · {translate({id: 'home.cast.zorg.mcp', message: 'Zorg connector, 8 tools'})}
@@ -353,19 +353,19 @@ function Harness(): ReactNode {
   const ref = useReveal<HTMLDivElement>(0.15);
   const {withBaseUrl} = useBaseUrlUtils();
   const skills = [
-    {name: 'documents', out: 'HTML · PDF', icon: <FiFileText />},
-    {name: 'diagrams', out: 'HTML · PNG', icon: <FiLayers />},
-    {name: 'doc-site', out: 'HTML', icon: <FiFolder />},
-    {name: 'pages', out: 'HTML', icon: <FiGlobe />},
-    {name: 'zorg-tickets', out: 'Zorg CLI', icon: <FiCheck />},
-    {name: 'dev-browser', out: 'Chrome', icon: <FiZap />},
+    {name: 'documents', out: 'HTML · PDF', icon: <LuFileText />},
+    {name: 'diagrams', out: 'HTML · PNG', icon: <LuLayers />},
+    {name: 'doc-site', out: 'HTML', icon: <LuFolder />},
+    {name: 'pages', out: 'HTML', icon: <LuGlobe />},
+    {name: 'zorg-tickets', out: 'Zorg CLI', icon: <LuCheck />},
+    {name: 'dev-browser', out: 'Chrome', icon: <LuZap />},
   ];
   return (
-    <div ref={ref} className={s.harness} id="harness">
+    <div ref={ref} className={s.harness} id="harness" data-style="autocollant" data-intensity="doux">
       <div className={s.harnessHead}>
         <div className={s.kicker}>
           <img src={withBaseUrl('/img/landing/claude.webp')} alt="" width={36} height={36} />
-          <span>{translate({id: 'home.cast.harness.kicker', message: 'The workforce'})}</span>
+          <span className="zn-kicker">{translate({id: 'home.cast.harness.kicker', message: 'The workforce'})}</span>
         </div>
         <h3 className={s.name}>{translate({id: 'home.cast.harness.name', message: 'The Claude Code harness'})}</h3>
         <p className={s.lead}>
@@ -377,7 +377,7 @@ function Harness(): ReactNode {
         </p>
       </div>
       <div className={s.bento}>
-        <div className={clsx(s.tile, s.tileSkills)} style={{'--d': '0ms'} as React.CSSProperties}>
+        <div className={clsx('zn-card', s.tile, s.tileSkills)} style={{'--d': '0ms'} as React.CSSProperties}>
           <h4>{translate({id: 'home.cast.harness.skills.title', message: 'Skills that deliver'})}</h4>
           <p>
             {translate({
@@ -397,7 +397,7 @@ function Harness(): ReactNode {
             ))}
           </ul>
         </div>
-        <div className={clsx(s.tile, s.tileGuard)} style={{'--d': '120ms'} as React.CSSProperties}>
+        <div className={clsx('zn-card', s.tile, s.tileGuard)} style={{'--d': '120ms'} as React.CSSProperties}>
           <h4>{translate({id: 'home.cast.harness.guard.title', message: 'Guardrails, not vigilance'})}</h4>
           <p>
             {translate({
@@ -410,27 +410,27 @@ function Harness(): ReactNode {
             <li style={{'--d': '400ms'} as React.CSSProperties}>
               <span className={s.gateStep}>git add</span>
               <span className={s.gateName}>{translate({id: 'home.cast.harness.guard.allow', message: 'allow-list'})}</span>
-              <code className={s.bad}>
-                <FiX /> .credentials.json
+              <code className="zn-badge zn-badge-danger">
+                <LuX /> .credentials.json
               </code>
             </li>
             <li style={{'--d': '600ms'} as React.CSSProperties}>
               <span className={s.gateStep}>git commit</span>
               <span className={s.gateName}>pre-commit hook</span>
-              <code className={s.bad}>
-                <FiX /> token = sk-…
+              <code className="zn-badge zn-badge-danger">
+                <LuX /> token = sk-…
               </code>
             </li>
             <li style={{'--d': '800ms'} as React.CSSProperties}>
               <span className={s.gateStep}>git push</span>
               <span className={s.gateName}>{translate({id: 'home.cast.harness.guard.ssh', message: 'signed, over SSH'})}</span>
-              <code className={s.good}>
-                <FiLock /> verified
+              <code className="zn-badge zn-badge-success">
+                <LuLock /> verified
               </code>
             </li>
           </ol>
         </div>
-        <div className={clsx(s.tile, s.tileStatus)} style={{'--d': '200ms'} as React.CSSProperties}>
+        <div className={clsx('zn-card', s.tile, s.tileStatus)} style={{'--d': '200ms'} as React.CSSProperties}>
           <div className={s.statusText}>
             <h4>{translate({id: 'home.cast.harness.status.title', message: 'A status line that says it all'})}</h4>
             <p>
@@ -441,7 +441,7 @@ function Harness(): ReactNode {
               })}
             </p>
           </div>
-          <div className={s.statusDemo}>
+          <div className={s.statusDemo} data-theme="dark">
             <div className={s.sdPrompt}>
               <span>›</span> Try "write a test for…"
             </div>
@@ -480,7 +480,7 @@ function Harness(): ReactNode {
             </div>
           </div>
         </div>
-        <div className={clsx(s.tile, s.tileSmall)} style={{'--d': '260ms'} as React.CSSProperties}>
+        <div className={clsx('zn-card', s.tile, s.tileSmall)} style={{'--d': '260ms'} as React.CSSProperties}>
           <div className={s.duo}>
             <span className={s.duoClaude}>
               <ClaudeMark size={20} />
@@ -497,7 +497,7 @@ function Harness(): ReactNode {
             })}
           </p>
         </div>
-        <div className={clsx(s.tile, s.tileSmall)} style={{'--d': '320ms'} as React.CSSProperties}>
+        <div className={clsx('zn-card', s.tile, s.tileSmall)} style={{'--d': '320ms'} as React.CSSProperties}>
           <div className={s.browser}>
             <span className={s.browserBar}>
               <i />
@@ -508,7 +508,7 @@ function Harness(): ReactNode {
             <span className={s.browserField} />
             <span className={s.browserField} />
             <span className={s.browserBtn}>
-              <FiShield /> {translate({id: 'home.cast.harness.browser.me', message: 'I click'})}
+              <LuShieldCheck /> {translate({id: 'home.cast.harness.browser.me', message: 'I click'})}
             </span>
           </div>
           <h4>{translate({id: 'home.cast.harness.browser.title', message: 'The agent prepares, I approve'})}</h4>
@@ -522,14 +522,14 @@ function Harness(): ReactNode {
         </div>
       </div>
       <div className={s.harnessLinks}>
-        <Link className={s.link} to="/setup/claude-code">
-          {translate({id: 'home.cast.harness.link', message: 'Explore the harness'})} <FiArrowRight />
+        <Link className="zn-btn zn-btn-secondary" to="/setup/claude-code">
+          {translate({id: 'home.cast.harness.link', message: 'Explore the harness'})} <LuArrowRight />
         </Link>
-        <Link className={s.link} to="/setup/claude-code/skills">
-          {translate({id: 'home.cast.harness.link.skills', message: 'The skills'})} <FiArrowRight />
+        <Link className="zn-btn zn-btn-secondary" to="/setup/claude-code/skills">
+          {translate({id: 'home.cast.harness.link.skills', message: 'The skills'})} <LuArrowRight />
         </Link>
-        <Link className={s.link} to="/setup/claude-code/guardrails">
-          {translate({id: 'home.cast.harness.link.guard', message: 'The guardrails'})} <FiArrowRight />
+        <Link className="zn-btn zn-btn-secondary" to="/setup/claude-code/guardrails">
+          {translate({id: 'home.cast.harness.link.guard', message: 'The guardrails'})} <LuArrowRight />
         </Link>
       </div>
     </div>
@@ -552,10 +552,10 @@ export default function Cast(): ReactNode {
             'The desktop app I built to run everything: my terminal, my projects and their services, my scripts and the inventory of my tools. Open source, for Windows, macOS and Linux.',
         })}
         facts={[
-          {icon: <FiTerminal />, text: translate({id: 'home.cast.cortx.f1', message: 'My everyday terminal: tabs, commands as blocks, sessions that come back as I left them.'})},
-          {icon: <FiPlay />, text: translate({id: 'home.cast.cortx.f2', message: 'One button starts a project’s front end, API and workers, with their ports and logs.'})},
-          {icon: <FiCpu />, text: translate({id: 'home.cast.cortx.f3', message: 'A CLI made for agents: they start services, read logs and find the other Claude Code and Codex sessions.'})},
-          {icon: <FiTool />, text: translate({id: 'home.cast.cortx.f4', message: 'It generates my shell: prompt, aliases and integrations, for PowerShell, bash, zsh and fish.'})},
+          {icon: <LuTerminal />, text: translate({id: 'home.cast.cortx.f1', message: 'My everyday terminal: tabs, commands as blocks, sessions that come back as I left them.'})},
+          {icon: <LuPlay />, text: translate({id: 'home.cast.cortx.f2', message: 'One button starts a project’s front end, API and workers, with their ports and logs.'})},
+          {icon: <LuBot />, text: translate({id: 'home.cast.cortx.f3', message: 'A CLI made for agents: they start services, read logs and find the other Claude Code and Codex sessions.'})},
+          {icon: <LuWrench />, text: translate({id: 'home.cast.cortx.f4', message: 'It generates my shell: prompt, aliases and integrations, for PowerShell, bash, zsh and fish.'})},
         ]}
         links={[
           {to: '/projects/cortx', label: translate({id: 'home.cast.cortx.link', message: 'How CortX works'})},
@@ -575,10 +575,10 @@ export default function Cast(): ReactNode {
             'My ticket manager, and the meeting point with my agents. Every task lives there with its context, and every pass leaves a trace.',
         })}
         facts={[
-          {icon: <FiLayers />, text: translate({id: 'home.cast.zorg.f1', message: 'Projects, tickets, notes, reminders and a calendar: one place for everything I have to do.'})},
-          {icon: <FiTerminal />, text: translate({id: 'home.cast.zorg.f2', message: 'A CLI that explains itself to agents: JSON everywhere, and a guide printed by zorg ai.'})},
-          {icon: <FiSmartphone />, text: translate({id: 'home.cast.zorg.f3', message: 'An MCP server with OAuth sign-in for claude.ai, in the browser and on the phone.'})},
-          {icon: <FiGitCommit />, text: translate({id: 'home.cast.zorg.f4', message: 'Each pass leaves a comment and a commit: no more explaining the context again.'})},
+          {icon: <LuLayers />, text: translate({id: 'home.cast.zorg.f1', message: 'Projects, tickets, notes, reminders and a calendar: one place for everything I have to do.'})},
+          {icon: <LuTerminal />, text: translate({id: 'home.cast.zorg.f2', message: 'A CLI that explains itself to agents: JSON everywhere, and a guide printed by zorg ai.'})},
+          {icon: <LuSmartphone />, text: translate({id: 'home.cast.zorg.f3', message: 'An MCP server with OAuth sign-in for claude.ai, in the browser and on the phone.'})},
+          {icon: <LuGitCommitHorizontal />, text: translate({id: 'home.cast.zorg.f4', message: 'Each pass leaves a comment and a commit: no more explaining the context again.'})},
         ]}
         links={[
           {to: '/projects/zorg', label: translate({id: 'home.cast.zorg.link', message: 'What Zorg does'})},

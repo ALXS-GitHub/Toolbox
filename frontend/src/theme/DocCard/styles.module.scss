@@ -1,54 +1,38 @@
 .card {
-  display: flex;
+  flex-direction: row;
   align-items: flex-start;
-  gap: 0.9rem;
+  gap: 14px;
   height: 100%;
-  padding: 1rem 1.1rem;
-  border-radius: 14px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-
-  &:hover {
-    color: var(--ifm-font-color-base);
-    text-decoration: none;
-    border-color: var(--ifm-color-primary);
-    box-shadow: 0 6px 18px -8px rgb(0 0 0 / 25%);
-    transform: translateY(-1px);
-  }
 }
 
-.archived {
-  opacity: 0.75;
-
-  .icon img {
-    filter: grayscale(0.7);
-  }
+.archived .icon img {
+  filter: grayscale(0.8);
 }
 
 .icon {
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 10px;
-  background: var(--ifm-color-emphasis-100);
-  font-size: 1.15rem;
-  color: var(--ifm-color-emphasis-700);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--border-strong);
+  color: var(--text);
+  font-size: 19px;
 
   img {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 28px;
+    height: 28px;
     object-fit: contain;
+    border-radius: 0;
   }
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 3px;
   min-width: 0;
 }
 
@@ -56,49 +40,14 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.title {
-  font-weight: 650;
-  font-size: 1.02rem;
+  gap: 4px 10px;
 }
 
 .description {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--ifm-color-emphasis-700);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.status {
-  padding: 0 0.45rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.status-occasional {
-  color: var(--tb-blue);
-  background: var(--tb-blue-bg);
-}
-
-.status-testing,
-.status-paused {
-  color: var(--tb-amber);
-  background: var(--tb-amber-bg);
-}
-
-.status-playing {
-  color: var(--tb-green);
-  background: var(--tb-green-bg);
-}
-
-.status-archived {
-  color: var(--ifm-color-emphasis-600);
-  background: var(--ifm-color-emphasis-100);
+  font-size: var(--type-body-size);
+  line-height: 1.45;
 }

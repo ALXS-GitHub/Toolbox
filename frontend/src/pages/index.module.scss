@@ -1,30 +1,8 @@
-@mixin reveal($y: 20px) {
-  opacity: 0;
-  transform: translateY($y);
-  transition:
-    opacity 0.7s ease var(--d, 0ms),
-    transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+@use '../css/sheet' as *;
 
-  [data-in='true'] & {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-// ── Hero ─────────────────────────────────────────────────────────────────────────────────────────
+// ── Hero, straight on the board ──────────────────────────────────────────────────────────────────
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding: 3.2rem 0 2rem;
-  background:
-    radial-gradient(56rem 20rem at 50% -8rem, var(--tb-hero-glow), transparent 70%),
-    var(--ifm-background-color);
+  padding: 3.6rem 0 3rem;
 }
 
 .heroInner {
@@ -36,92 +14,61 @@
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 1.1rem;
-  padding: 0.3rem 0.9rem 0.3rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background: var(--ifm-background-surface-color);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--ifm-color-emphasis-700);
+  margin: 0 0 1.5rem;
   animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-  span {
-    font-weight: 750;
-    color: var(--ifm-font-color-base);
-  }
-
-  i {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--ifm-color-emphasis-400);
-  }
 }
 
 .title {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 0.36em;
   margin: 0;
-  font-size: clamp(2.1rem, 5.2vw, 4rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.9rem, 4.7vw, 3.7rem);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .titleLine {
   display: block;
-  // the reveal mask leaves room for accents above (É, À) and descenders below (g, p, q)
-  overflow: hidden;
-  padding: 0.12em 0.04em 0.2em;
-  margin: -0.12em -0.04em -0.1em;
-
-  > span {
-    display: inline-block;
-    animation: lineUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.titleAccent {
-  // background-clip: text only paints inside the box: grow it so the descenders get their gradient
-  padding: 0.06em 0.02em 0.16em;
-  margin: -0.06em -0.02em -0.16em;
-  background: linear-gradient(100deg, var(--ifm-color-primary-darker) 10%, #d97757 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+// The second line is the sticker of the page: ink, white edge, accent slice.
+.titleSticker {
+  padding: 0.12em 0.42em 0.2em;
+  border-radius: 0.3em;
+  background: var(--st-actif);
+  color: var(--st-sur-actif);
+  box-shadow:
+    0 0 0 5px var(--st-lisere),
+    12px 12px 0 0 var(--accent),
+    12px 12px 0 5px var(--st-lisere),
+    0 22px 20px 0 var(--st-ombre);
+  rotate: -1.2deg;
 }
 
-:global([data-theme='dark']) .titleAccent {
-  background-image: linear-gradient(100deg, var(--ifm-color-primary) 10%, #e8916f 90%);
+:global([data-theme='dark']) .titleSticker {
+  box-shadow:
+    0 0 0 5px var(--st-fond),
+    0 0 0 9px var(--st-lisere);
 }
 
 .lede {
   max-width: 44rem;
-  margin: 1.1rem auto 0;
+  margin: 2.6rem auto 0;
   font-size: clamp(1rem, 1.6vw, 1.18rem);
   line-height: 1.6;
-  color: var(--ifm-color-emphasis-700);
-  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
-}
-
-@keyframes lineUp {
-  from {
-    transform: translateY(125%);
-  }
-
-  to {
-    transform: none;
-  }
+  color: var(--text-soft);
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
 
   to {
@@ -133,7 +80,7 @@
 @media (prefers-reduced-motion: reduce) {
   .eyebrow,
   .lede,
-  .titleLine > span {
+  .titleLine {
     animation: none;
   }
 }
@@ -145,36 +92,20 @@
 
 .block {
   max-width: 1240px;
-  padding-top: 4.5rem;
-  padding-bottom: 2rem;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  padding-top: 3rem;
+  padding-bottom: 2.4rem;
 }
 
 .blockLast {
-  padding-bottom: 5rem;
+  padding-bottom: 4rem;
 }
 
 .sectionHead {
   max-width: 46rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 
   > * {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.7s ease var(--d, 0ms),
-      transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
-
-    @media (prefers-reduced-motion: reduce) {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
-
-  &[data-in='true'] > * {
-    opacity: 1;
-    transform: none;
+    @include reveal(18px);
   }
 
   > :nth-child(2) {
@@ -187,126 +118,51 @@
 }
 
 .kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin: 0 0 0.8rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ifm-color-emphasis-600);
-
-  span {
-    padding: 0.05rem 0.55rem;
-    border-radius: 999px;
-    border: 1.5px solid var(--ifm-color-primary);
-    font-family: var(--ifm-font-family-monospace);
-    letter-spacing: 0;
-    color: var(--ifm-color-primary-darkest);
-  }
-}
-
-:global([data-theme='dark']) .kicker span {
-  color: var(--ifm-color-primary);
+  margin: 0 0 1.1rem 2px;
 }
 
 .sectionTitle {
-  margin: 0 0 0.7rem;
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  font-weight: 800;
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  font-weight: 850;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .sectionLead {
   margin: 0;
   font-size: 1.1rem;
   line-height: 1.6;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--text-soft);
 }
 
 .more {
   display: flex;
   justify-content: center;
-  margin-top: 2rem;
-}
-
-.moreLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.4rem;
-  border-radius: 999px;
-  font-weight: 700;
-  color: #1a1300;
-  background: var(--ifm-color-primary);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    text-decoration: none;
-    color: #1a1300;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px -10px var(--ifm-color-primary);
-  }
+  margin-top: 2.4rem;
 }
 
 // ── Explore: the six sections ────────────────────────────────────────────────────────────────────
 .sections {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  padding-top: 0.5rem;
+  gap: 22px;
+}
+
+.sectionItem {
+  @include reveal(22px);
 }
 
 .section {
-  position: relative;
-  opacity: 0;
-  transform: translateY(22px);
-  display: flex;
+  flex-direction: row;
   align-items: flex-start;
-  gap: 1rem;
-  overflow: hidden;
-  padding: 1.4rem;
-  border-radius: 18px;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
-  transition:
-    opacity 0.7s ease var(--d, 0ms),
-    transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-
-  [data-in='true'] & {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    opacity: 1;
-    transform: none;
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), var(--tb-hero-glow), transparent 60%);
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
+  gap: 15px;
+  height: 100%;
+  padding: 20px;
 
   &:hover {
-    color: var(--ifm-font-color-base);
-    text-decoration: none;
-    border-color: var(--ifm-color-primary);
-    box-shadow: 0 14px 30px -18px rgb(0 0 0 / 40%);
-
-    &::before {
-      opacity: 1;
-    }
+    color: var(--text);
 
     .sectionArrow {
       opacity: 1;
@@ -314,123 +170,66 @@
     }
 
     .sectionIcon {
-      transform: rotate(-6deg) scale(1.06);
+      transform: rotate(-6deg);
     }
   }
 }
 
 .sectionIcon {
-  position: relative;
   flex: none;
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 14px;
-  font-size: 1.35rem;
-  color: var(--ifm-color-primary-darkest);
-  background: var(--tb-hero-glow);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-:global([data-theme='dark']) .sectionIcon {
-  color: var(--ifm-color-primary);
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  font-size: 21px;
+  color: var(--st-icone-active);
+  background: var(--st-actif);
+  transition: transform 0.15s;
 }
 
 .sectionBody {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 4px;
   flex: 1;
+  min-width: 0;
 }
 
 .sectionName {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.2rem;
-  font-weight: 750;
-}
-
-.count {
-  padding: 0 0.5rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ifm-color-emphasis-700);
-  background: var(--ifm-color-emphasis-100);
+  gap: 9px;
+  font-size: 1.15rem;
+  font-weight: 800;
 }
 
 .sectionText {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   line-height: 1.5;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--text-muted);
 }
 
 .sectionArrow {
-  position: relative;
   flex: none;
-  margin-top: 0.25rem;
+  margin-top: 5px;
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity 0.2s ease, transform 0.2s ease;
-  color: var(--ifm-color-primary-darkest);
 }
 
 .legend {
   max-width: 50rem;
-  margin: 3rem auto 0;
+  margin: 3.2rem auto 0;
   text-align: center;
-  color: var(--ifm-color-emphasis-700);
+  color: var(--text-soft);
 }
 
 .legendBadges {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
-}
-
-.legendBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.15rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.status-active {
-  color: var(--tb-green);
-  border-color: var(--tb-green-border);
-  background: var(--tb-green-bg);
-}
-
-.status-occasional {
-  color: var(--tb-blue);
-  border-color: var(--tb-blue-border);
-  background: var(--tb-blue-bg);
-}
-
-.status-testing {
-  color: var(--tb-amber);
-  border-color: var(--tb-amber-border);
-  background: var(--tb-amber-bg);
-}
-
-.status-archived {
-  color: var(--ifm-color-emphasis-600);
-  background: var(--ifm-color-emphasis-100);
+  gap: 14px;
 }
 
 @media (max-width: 996px) {
@@ -441,14 +240,23 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding: 2.2rem 0 1.4rem;
+    padding: 2.4rem 0 1.6rem;
+  }
+
+  .titleSticker {
+    box-shadow:
+      0 0 0 3px var(--st-lisere),
+      7px 7px 0 0 var(--accent),
+      7px 7px 0 3px var(--st-lisere),
+      0 14px 14px 0 var(--st-ombre);
   }
 
   .block {
-    padding-top: 3rem;
+    padding-top: 2.2rem;
   }
 
   .sections {
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 }

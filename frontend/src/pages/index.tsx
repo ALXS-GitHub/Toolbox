@@ -1,13 +1,13 @@
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Translate, {translate} from '@docusaurus/Translate';
 import {useAllDocsData} from '@docusaurus/plugin-content-docs/client';
-import {FiArchive, FiArrowRight, FiCpu, FiFolder, FiPlay, FiSettings, FiTool} from 'react-icons/fi';
-import {statusLabel, type Status} from '@site/src/lib/meta';
+import {LuArchive, LuArrowRight, LuCpu, LuFolder, LuGamepad2, LuSettings, LuWrench} from 'react-icons/lu';
+import StatusChip from '@site/src/components/StatusChip';
+import {type Status} from '@site/src/lib/meta';
 import Film from '@site/src/components/Landing/Film';
 import Cast from '@site/src/components/Landing/Cast';
 import Gallery from '@site/src/components/Landing/Gallery';
@@ -28,7 +28,7 @@ function useSections(): Section[] {
     {
       id: 'setup',
       to: '/setup',
-      icon: <FiSettings />,
+      icon: <LuSettings />,
       title: translate({id: 'home.setup.title', message: 'Setup'}),
       description: translate({
         id: 'home.setup.description',
@@ -38,7 +38,7 @@ function useSections(): Section[] {
     {
       id: 'tools',
       to: '/tools',
-      icon: <FiTool />,
+      icon: <LuWrench />,
       title: translate({id: 'home.tools.title', message: 'Tools'}),
       description: translate({
         id: 'home.tools.description',
@@ -48,7 +48,7 @@ function useSections(): Section[] {
     {
       id: 'projects',
       to: '/projects',
-      icon: <FiFolder />,
+      icon: <LuFolder />,
       title: translate({id: 'home.projects.title', message: 'Projects'}),
       description: translate({
         id: 'home.projects.description',
@@ -58,7 +58,7 @@ function useSections(): Section[] {
     {
       id: 'hardware',
       to: '/hardware',
-      icon: <FiCpu />,
+      icon: <LuCpu />,
       title: translate({id: 'home.hardware.title', message: 'Hardware'}),
       description: translate({
         id: 'home.hardware.description',
@@ -68,7 +68,7 @@ function useSections(): Section[] {
     {
       id: 'games',
       to: '/games',
-      icon: <FiPlay />,
+      icon: <LuGamepad2 />,
       title: translate({id: 'home.games.title', message: 'Games'}),
       description: translate({
         id: 'home.games.description',
@@ -78,7 +78,7 @@ function useSections(): Section[] {
     {
       id: 'archive',
       to: '/archive',
-      icon: <FiArchive />,
+      icon: <LuArchive />,
       title: translate({id: 'home.archive.title', message: 'Archive'}),
       description: translate({
         id: 'home.archive.description',
@@ -107,18 +107,16 @@ function Hero(): ReactNode {
   return (
     <header className={styles.hero}>
       <div className={clsx('container', styles.heroInner)}>
-        <p className={styles.eyebrow}>
-          <img src={useBaseUrl('/img/logo.svg')} alt="" width={22} height={22} />
-          <span>Toolbox</span>
-          <i />
-          <Translate id="home.hero.eyebrow">how I work</Translate>
+        <p className={clsx('zn-kicker', styles.eyebrow)}>
+          <b>Toolbox</b> · <Translate id="home.hero.eyebrow">how I work</Translate>
         </p>
         <Heading as="h1" className={styles.title}>
           {lines.map((line, i) => (
-            <span key={line} className={styles.titleLine}>
-              <span style={{animationDelay: `${120 + i * 140}ms`}} className={i === 1 ? styles.titleAccent : undefined}>
-                {line}
-              </span>
+            <span
+              key={line}
+              style={{animationDelay: `${120 + i * 140}ms`}}
+              className={clsx(styles.titleLine, i === 1 && styles.titleSticker)}>
+              {line}
             </span>
           ))}
         </Heading>
@@ -137,9 +135,8 @@ function SectionHead({num, kicker, title, lead, id}: {num: string; kicker: strin
   const ref = useReveal<HTMLDivElement>(0.4);
   return (
     <div ref={ref} className={styles.sectionHead}>
-      <p className={styles.kicker}>
-        <span>{num}</span>
-        {kicker}
+      <p className={clsx('zn-kicker', styles.kicker)}>
+        <b>{num}</b> · {kicker}
       </p>
       <Heading as="h2" id={id} className={styles.sectionTitle}>
         {title}
@@ -153,30 +150,22 @@ function Explore(): ReactNode {
   const sections = useSections();
   const counts = useCounts();
   const ref = useReveal<HTMLDivElement>(0.15);
-  const spot = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
   return (
     <div ref={ref} className={styles.sections}>
       {sections.map((sec, i) => (
-        <Link
-          key={sec.id}
-          to={sec.to}
-          className={styles.section}
-          onMouseMove={spot}
-          style={{'--d': `${i * 70}ms`} as React.CSSProperties}>
-          <span className={styles.sectionIcon}>{sec.icon}</span>
-          <span className={styles.sectionBody}>
-            <span className={styles.sectionName}>
-              {sec.title}
-              {counts[sec.id] ? <span className={styles.count}>{counts[sec.id]}</span> : null}
+        <div key={sec.id} className={styles.sectionItem} style={{'--d': `${i * 70}ms`} as React.CSSProperties}>
+          <Link to={sec.to} className={clsx('zn-card is-clickable', styles.section)}>
+            <span className={styles.sectionIcon}>{sec.icon}</span>
+            <span className={styles.sectionBody}>
+              <span className={styles.sectionName}>
+                {sec.title}
+                {counts[sec.id] ? <span className="zn-tag">{counts[sec.id]}</span> : null}
+              </span>
+              <span className={styles.sectionText}>{sec.description}</span>
             </span>
-            <span className={styles.sectionText}>{sec.description}</span>
-          </span>
-          <FiArrowRight className={styles.sectionArrow} aria-hidden />
-        </Link>
+            <LuArrowRight className={styles.sectionArrow} aria-hidden />
+          </Link>
+        </div>
       ))}
     </div>
   );
@@ -194,10 +183,7 @@ function Legend(): ReactNode {
       </p>
       <div className={styles.legendBadges}>
         {statuses.map((st) => (
-          <span key={st} className={clsx(styles.legendBadge, styles[`status-${st}`])}>
-            <span className={styles.dot} aria-hidden />
-            {statusLabel(st)}
-          </span>
+          <StatusChip key={st} status={st} />
         ))}
       </div>
     </section>
@@ -212,72 +198,74 @@ export default function Home(): ReactNode {
         id: 'home.meta.description',
         message: 'A personal, opinionated documentation of my setup, the tools I use and the projects I build.',
       })}>
-      <Film />
-      <Hero />
-      <main className={styles.main}>
-        <section className={clsx('container', styles.block)}>
-          <SectionHead
-            id="pieces"
-            num="01"
-            kicker={translate({id: 'home.pieces.kicker', message: 'The pieces'})}
-            title={translate({id: 'home.pieces.title', message: 'Three pieces hold it together'})}
-            lead={translate({
-              id: 'home.pieces.lead',
-              message: 'Two apps I wrote for myself, and the harness that turns Claude Code into my everyday assistant.',
-            })}
-          />
-          <Cast />
-        </section>
+      <div className="tb-board">
+        <Film />
+        <Hero />
+        <main className={styles.main}>
+          <section className={clsx('container', styles.block)}>
+            <SectionHead
+              id="pieces"
+              num="01"
+              kicker={translate({id: 'home.pieces.kicker', message: 'The pieces'})}
+              title={translate({id: 'home.pieces.title', message: 'Three pieces hold it together'})}
+              lead={translate({
+                id: 'home.pieces.lead',
+                message: 'Two apps I wrote for myself, and the harness that turns Claude Code into my everyday assistant.',
+              })}
+            />
+            <Cast />
+          </section>
 
-        <section className={clsx('container', styles.block)}>
-          <SectionHead
-            id="projects"
-            num="02"
-            kicker={translate({id: 'home.gallery.kicker', message: 'The projects'})}
-            title={translate({id: 'home.gallery.title', message: 'And the rest of what I build'})}
-            lead={translate({
-              id: 'home.gallery.lead',
-              message:
-                'Desktop apps, web apps and games, most of them built with an agent. Several are private: their pages explain how they work, never what they contain.',
-            })}
-          />
-          <Gallery />
-          <div className={styles.more}>
-            <Link className={styles.moreLink} to="/projects">
-              <Translate id="home.gallery.all">All the projects</Translate> <FiArrowRight />
-            </Link>
-          </div>
-        </section>
+          <section className={clsx('container', styles.block)}>
+            <SectionHead
+              id="projects"
+              num="02"
+              kicker={translate({id: 'home.gallery.kicker', message: 'The projects'})}
+              title={translate({id: 'home.gallery.title', message: 'And the rest of what I build'})}
+              lead={translate({
+                id: 'home.gallery.lead',
+                message:
+                  'Desktop apps, web apps and games, most of them built with an agent. Several are private: their pages explain how they work, never what they contain.',
+              })}
+            />
+            <Gallery />
+            <div className={styles.more}>
+              <Link className="zn-btn zn-btn-primary zn-btn-lg" to="/projects">
+                <Translate id="home.gallery.all">All the projects</Translate> <LuArrowRight />
+              </Link>
+            </div>
+          </section>
 
-        <section className={clsx('container', styles.block)}>
-          <SectionHead
-            id="toolkit"
-            num="03"
-            kicker={translate({id: 'home.tools.kicker', message: 'The toolkit'})}
-            title={translate({id: 'home.tools.heading', message: 'The tools I open every day'})}
-            lead={translate({
-              id: 'home.tools.lead',
-              message: 'A PowerShell 7 terminal that CortX sets up, and the command-line tools I reach for without thinking.',
-            })}
-          />
-          <ToolBelt />
-        </section>
+          <section className={clsx('container', styles.block)}>
+            <SectionHead
+              id="toolkit"
+              num="03"
+              kicker={translate({id: 'home.tools.kicker', message: 'The toolkit'})}
+              title={translate({id: 'home.tools.heading', message: 'The tools I open every day'})}
+              lead={translate({
+                id: 'home.tools.lead',
+                message: 'A PowerShell 7 terminal that CortX sets up, and the command-line tools I reach for without thinking.',
+              })}
+            />
+            <ToolBelt />
+          </section>
 
-        <section className={clsx('container', styles.block, styles.blockLast)}>
-          <SectionHead
-            id="explore"
-            num="04"
-            kicker={translate({id: 'home.explore.kicker', message: 'Explore'})}
-            title={translate({id: 'home.explore.title', message: 'Where to next?'})}
-            lead={translate({
-              id: 'home.explore.lead',
-              message: 'Every section of the site, with the number of pages in it.',
-            })}
-          />
-          <Explore />
-          <Legend />
-        </section>
-      </main>
+          <section className={clsx('container', styles.block, styles.blockLast)}>
+            <SectionHead
+              id="explore"
+              num="04"
+              kicker={translate({id: 'home.explore.kicker', message: 'Explore'})}
+              title={translate({id: 'home.explore.title', message: 'Where to next?'})}
+              lead={translate({
+                id: 'home.explore.lead',
+                message: 'Every section of the site, with the number of pages in it.',
+              })}
+            />
+            <Explore />
+            <Legend />
+          </section>
+        </main>
+      </div>
     </Layout>
   );
 }

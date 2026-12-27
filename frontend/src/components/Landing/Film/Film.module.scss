@@ -1,14 +1,15 @@
-// The home-page film: full screen under the navbar. The video is always dark, whatever the site theme.
+// The home-page film: a large sticker under the navbar, as tall as the screen. The video is always dark, so the
+// controls take Zinc's dark tokens (`data-theme="dark"`), whatever the theme of the site.
 .film {
   --film-bg: #050b0d;
   --film-ink: #eef6f6;
   --film-soft: rgb(238 246 246 / 72%);
-  --film-accent: #ffd454;
-  --film-glass: rgb(8 18 21 / 46%);
-  --film-line: rgb(238 246 246 / 16%);
 
   position: relative;
-  height: calc(100svh - var(--ifm-navbar-height));
+  height: calc(100svh - var(--ifm-navbar-height) - 26px);
+  margin: 6px 24px 0 16px;
+  border-radius: calc(var(--radius-lg) + 4px);
+  box-shadow: var(--st-relief);
   min-height: 420px;
   overflow: hidden;
   background: var(--film-bg);
@@ -77,19 +78,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--film-accent);
+  align-self: flex-start;
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: var(--film-ink);
   animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   span {
-    padding: 0.1rem 0.45rem;
-    border: 1px solid rgb(255 212 84 / 45%);
-    border-radius: 999px;
+    padding: 1px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
   }
 }
 
@@ -125,37 +126,6 @@
   gap: 0.5rem;
 }
 
-.ctl,
-.bigPlay,
-.scroll {
-  font: inherit;
-  color: var(--film-ink);
-  background: var(--film-glass);
-  border: 1px solid var(--film-line);
-  backdrop-filter: blur(10px) saturate(140%);
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-
-  &:hover {
-    background: rgb(8 18 21 / 70%);
-    border-color: rgb(238 246 246 / 30%);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--film-accent);
-    outline-offset: 2px;
-  }
-}
-
-.ctl {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  font-size: 1.05rem;
-}
-
 .bigPlay {
   position: absolute;
   z-index: 4;
@@ -163,11 +133,29 @@
   left: 50%;
   display: grid;
   place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin: -2.25rem 0 0 -2.25rem;
-  border-radius: 999px;
-  font-size: 1.7rem;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow:
+    0 0 0 4px var(--film-bg),
+    0 0 0 8px var(--film-ink);
+  font-size: 30px;
+  cursor: pointer;
+  transform: rotate(-4deg);
+  transition: transform 0.15s;
+
+  &:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 12px;
+  }
 
   svg {
     transform: translateX(2px);
@@ -178,17 +166,8 @@
   position: absolute;
   z-index: 4;
   left: 50%;
-  bottom: 0.7rem;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  height: 2rem;
-  padding: 0 0.85rem;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 550;
-  color: var(--film-soft);
+  bottom: 14px;
+  translate: -50% 0;
 
   svg {
     animation: nudge 2s ease-in-out infinite;
@@ -220,12 +199,15 @@
   .scroll {
     left: 1rem;
     bottom: 0.9rem;
-    transform: none;
-    height: 2.5rem;
+    translate: none;
   }
 }
 
 @media (max-width: 640px) {
+  .film {
+    margin: 4px 17px 0 10px;
+  }
+
   .sentence {
     font-size: 1rem;
   }
@@ -234,11 +216,6 @@
     display: none;
   }
 
-  .scroll {
-    width: 2.5rem;
-    padding: 0;
-    justify-content: center;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

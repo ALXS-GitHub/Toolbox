@@ -7,7 +7,6 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import {translate} from '@docusaurus/Translate';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
-import {FiArrowUpRight} from 'react-icons/fi';
 import {
   LuBookmark,
   LuBriefcase,
@@ -32,6 +31,7 @@ import {
   LuTrendingUp,
   LuWallet,
   LuX,
+  LuArrowUpRight,
 } from 'react-icons/lu';
 import {
   FaArrowRight,
@@ -52,8 +52,9 @@ import {
   FaTwitch,
   FaYoutube,
 } from 'react-icons/fa';
-import {statusLabel, type Status} from '@site/src/lib/meta';
+import {type Status} from '@site/src/lib/meta';
 import {ClaudeMark} from '../parts';
+import StatusChip from '@site/src/components/StatusChip';
 import {useReveal} from '../useReveal';
 import s from './Gallery.module.scss';
 
@@ -554,36 +555,38 @@ export default function Gallery(): ReactNode {
   return (
     <div ref={ref} className={s.grid}>
       {projects.map((p, i) => (
-        <article key={p.id} className={s.card} style={{'--d': `${i * 90}ms`} as React.CSSProperties}>
-          <Link to={p.to} className={s.cover} aria-label={p.name}>
-            <span className={s.mockArea} aria-hidden>
-              {p.mock}
-            </span>
-          </Link>
-          <div className={s.body}>
-            <div className={s.head}>
-              <img src={withBaseUrl(`/img/landing/${p.logo}.webp`)} alt="" width={32} height={32} loading="lazy" />
-              <Link to={p.to} className={s.name}>
-                {p.name}
-              </Link>
-              <span className={clsx(s.status, s[`status-${p.status}`])}>{statusLabel(p.status)}</span>
+        <div key={p.id} className={s.item} style={{'--d': `${i * 90}ms`} as React.CSSProperties}>
+          <article className={clsx('zn-card is-clickable', s.card)}>
+            <Link to={p.to} className={s.cover} aria-hidden tabIndex={-1}>
+              <span className={s.mockArea}>
+                {p.mock}
+              </span>
+            </Link>
+            <div className={s.body}>
+              <div className={s.head}>
+                <img src={withBaseUrl(`/img/landing/${p.logo}.webp`)} alt="" width={32} height={32} loading="lazy" />
+                <Link to={p.to} className={s.name}>
+                  {p.name}
+                </Link>
+                <StatusChip status={p.status} className={s.status} />
+              </div>
+              <p className={s.line}>{p.line}</p>
+              <div className={s.foot}>
+                {p.stack.map((t) => (
+                  <span key={t} className="zn-tag">
+                    {t}
+                  </span>
+                ))}
+                <span className={s.grow} />
+                {p.external ? (
+                  <a className={clsx('zn-btn zn-btn-secondary zn-btn-sm', s.ext)} href={p.external.href} target="_blank" rel="noopener noreferrer">
+                    {p.external.label} <LuArrowUpRight />
+                  </a>
+                ) : null}
+              </div>
             </div>
-            <p className={s.line}>{p.line}</p>
-            <div className={s.foot}>
-              {p.stack.map((t) => (
-                <span key={t} className={s.tag}>
-                  {t}
-                </span>
-              ))}
-              <span className={s.grow} />
-              {p.external ? (
-                <a className={s.ext} href={p.external.href} target="_blank" rel="noopener noreferrer">
-                  {p.external.label} <FiArrowUpRight />
-                </a>
-              ) : null}
-            </div>
-          </div>
-        </article>
+          </article>
+        </div>
       ))}
     </div>
   );

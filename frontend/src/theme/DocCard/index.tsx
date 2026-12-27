@@ -8,8 +8,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import isInternalUrl from '@docusaurus/isInternalUrl';
 import type {Props} from '@theme/DocCard';
 import type {PropSidebarItemCategory, PropSidebarItemLink} from '@docusaurus/plugin-content-docs';
-import {FiFileText, FiFolder, FiLink} from 'react-icons/fi';
-import {imagePath, statusLabel, type Status} from '@site/src/lib/meta';
+import {LuFileText, LuFolder, LuLink} from 'react-icons/lu';
+import StatusChip from '@site/src/components/StatusChip';
+import {imagePath, type Status} from '@site/src/lib/meta';
 import styles from './styles.module.scss';
 
 function useCategoryItemsPlural() {
@@ -44,16 +45,14 @@ function CardLayout({
   className?: string;
 }): ReactNode {
   return (
-    <Link href={href} className={clsx(styles.card, className, status === 'archived' && styles.archived)}>
+    <Link href={href} className={clsx('zn-card is-clickable', styles.card, className, status === 'archived' && styles.archived)}>
       <span className={styles.icon}>{icon}</span>
       <span className={styles.body}>
         <span className={styles.titleRow}>
-          <span className={styles.title}>{title}</span>
-          {status && status !== 'active' && (
-            <span className={clsx(styles.status, styles[`status-${status}`])}>{statusLabel(status)}</span>
-          )}
+          <span className="zn-card-title">{title}</span>
+          {status && status !== 'active' && <StatusChip status={status} />}
         </span>
-        {description && <span className={styles.description}>{description}</span>}
+        {description && <span className={clsx('zn-card-desc', styles.description)}>{description}</span>}
       </span>
     </Link>
   );
@@ -73,7 +72,7 @@ function CardCategory({item}: {item: PropSidebarItemCategory}): ReactNode {
     <CardLayout
       className={item.className}
       href={href}
-      icon={props.image ? <Logo image={props.image} /> : <FiFolder aria-hidden />}
+      icon={props.image ? <Logo image={props.image} /> : <LuFolder aria-hidden />}
       title={item.label}
       description={item.description ?? plural(item.items.length)}
       status={props.status}
@@ -87,9 +86,9 @@ function CardLink({item}: {item: PropSidebarItemLink}): ReactNode {
   const icon = props.image ? (
     <Logo image={props.image} />
   ) : isInternalUrl(item.href) ? (
-    <FiFileText aria-hidden />
+    <LuFileText aria-hidden />
   ) : (
-    <FiLink aria-hidden />
+    <LuLink aria-hidden />
   );
   return (
     <CardLayout

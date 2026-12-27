@@ -1,0 +1,5 @@
+/* Zinc, the design system (package @zinc/ui): tokens, fonts, `zn-` components, the writing sheet, and the
+   style of the site. The style is chosen in src/theme/Root (`data-style` on <html>). */
+@import '@zinc/ui/zinc.css';
+@import '@zinc/ui/ecrit.css';
+@import '@zinc/ui/styles/autocollant.css';

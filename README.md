@@ -35,13 +35,28 @@ docs/                   English pages (the default locale)
 i18n/fr/                French: pages (docusaurus-plugin-content-docs/current/) and UI strings
 assets/images/          tool logos (served at /images/)
 assets/diagrams/        diagrams, light and dark (<name>.png, <name>-dark.png; French in fr/)
-diagrams/               diagram sources and make.py (rendered with the `diagrams` skill)
-frontend/               the Docusaurus site (config, theme, components)
+diagrams/               diagram sources and make.py (rendered with the `diagrams` skill of the Zinc plugin)
+frontend/               the Docusaurus site (config, theme, components), styled with Zinc
 scripts/                check-content.mjs and the list of public repositories
 ```
 
 Each folder has a `_category_.json` (label, position, description). Each section starts with an `index.md`
 (the landing page of the section). A page missing from `i18n/fr/` falls back to its English version.
+
+## Design
+
+The site uses [Zinc](https://github.com/ALXS-GitHub/Zinc), my design system (`@zinc/ui`, pinned to a commit in
+`frontend/package.json`), in its **Autocollant** style, light and dark.
+
+- `src/css/layers.css` orders the cascade layers, `src/css/zinc.css` imports Zinc, and `src/css/custom.scss` draws
+  the parts of Docusaurus that Zinc has no component for, with its tokens only.
+- `src/theme/Root` sets the style (`data-style` on `<html>`); the rest of `src/theme/` gives Docusaurus' own
+  components the matching `zn-` classes (navbar, sidebar, code blocks, callouts, tables, cards, pagination).
+- `src/css/_sheet.scss` holds the shapes shared by the home page. The project mockups of the gallery keep the
+  colours of their own app.
+- Diagrams follow the same style: `python diagrams/make.py` renders them all, or only the ones it is given.
+
+To update Zinc: `npm install "@zinc/ui@github:ALXS-GitHub/Zinc#<commit>"` in `frontend/`.
 
 ## Writing a page
 

@@ -18,7 +18,7 @@ function DocTitle(props: Props): ReactNode {
         {meta.image && <img className={styles.logo} src={logo} alt="" aria-hidden />}
         <Heading {...props} />
       </div>
-      {meta.description && <p className={styles.lead}>{meta.description}</p>}
+      {meta.description && <p className="zn-lead">{meta.description}</p>}
       <DocMeta meta={meta} />
     </header>
   );

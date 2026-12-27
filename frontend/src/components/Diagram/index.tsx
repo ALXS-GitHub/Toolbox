@@ -3,7 +3,7 @@ import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {translate} from '@docusaurus/Translate';
-import {FiMaximize2, FiX} from 'react-icons/fi';
+import {LuMaximize2, LuX} from 'react-icons/lu';
 import styles from './styles.module.scss';
 
 /**
@@ -24,20 +24,20 @@ export default function Diagram({name, alt, caption}: {name: string; alt: string
   const enlarge = translate({id: 'toolbox.diagram.enlarge', message: 'Enlarge the diagram'});
   const close = translate({id: 'toolbox.diagram.close', message: 'Close'});
   return (
-    <figure className={styles.figure}>
+    <figure className={`zn-figure ${styles.figure}`}>
       <button type="button" className={styles.open} onClick={() => dialog.current?.showModal()} aria-label={enlarge}>
         <ThemedImage alt={alt} sources={{light, dark}} className={styles.image} />
         <span className={styles.hint} aria-hidden>
-          <FiMaximize2 />
+          <LuMaximize2 />
         </span>
       </button>
-      {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
+      {caption && <figcaption className="zn-caption">{caption}</figcaption>}
       <dialog
         ref={dialog}
         className={styles.dialog}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}>
-        <button type="button" className={styles.close} onClick={() => dialog.current?.close()} aria-label={close}>
-          <FiX />
+        <button type="button" className={`zn-btn zn-btn-secondary zn-btn-icon ${styles.close}`} onClick={() => dialog.current?.close()} aria-label={close}>
+          <LuX />
         </button>
         <ThemedImage alt={alt} sources={{light, dark}} className={styles.full} />
       </dialog>
