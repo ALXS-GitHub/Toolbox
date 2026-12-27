@@ -18,7 +18,7 @@ T = {
             "prompt": ("Prompt", "Oh My Posh · thème", "palette"), "aliases": ("Alias et fonctions", "eza · git · yazi"),
             "zoxide": ("zoxide", "z · zi"), "integ": ("Intégration", "terminal CortX", "dossier · blocs"),
             "l_load": "charge", "l_run": "exécute",
-            "legend": {"green": "Config versionnée", "blue": "Généré", "gray": "Composant"},
+            "legend": {"green": "Config versionnée", "accent": "Généré", "gray": "Composant"},
         },
         {
             "title": "What happens when a terminal opens",
@@ -28,7 +28,7 @@ T = {
             "prompt": ("Prompt", "Oh My Posh · theme", "palette"), "aliases": ("Aliases and functions", "eza · git · yazi"),
             "zoxide": ("zoxide", "z · zi"), "integ": ("Integration", "CortX terminal", "folder · blocks"),
             "l_load": "loads", "l_run": "runs",
-            "legend": {"green": "Versioned config", "blue": "Generated", "gray": "Component"},
+            "legend": {"green": "Versioned config", "accent": "Generated", "gray": "Component"},
         },
     ),
     "git-signing": tr(
@@ -39,7 +39,7 @@ T = {
             "agent": ("Agent SSH", "pipe nommé Windows", "autorisation"), "vault": ("Clé SSH", "jamais sur le disque"),
             "repo": ("Dépôt", "commit « vérifié »"),
             "l_sign": "signe", "l_pipe": "pipe", "l_key": "clé", "l_push": "push",
-            "legend": {"green": "Secret", "blue": "Point d'entrée", "gray": "Composant"},
+            "legend": {"green": "Secret", "accent": "Point d'entrée", "gray": "Composant"},
         },
         {
             "title": "Signing and pushing with 1Password", "pc": "Windows machine", "op": "1Password", "gh": "GitHub",
@@ -48,7 +48,7 @@ T = {
             "agent": ("SSH agent", "Windows named pipe", "approval"), "vault": ("SSH key", "never on disk"),
             "repo": ("Repository", "\"verified\" commit"),
             "l_sign": "signs", "l_pipe": "pipe", "l_key": "key", "l_push": "push",
-            "legend": {"green": "Secret", "blue": "Entry point", "gray": "Component"},
+            "legend": {"green": "Secret", "accent": "Entry point", "gray": "Component"},
         },
     ),
     "tauri-updates": tr(
@@ -61,7 +61,7 @@ T = {
             "app": ("App installée", "plugin updater", "clé publique"),
             "l_build": "construit", "l_draft": "brouillon → publiée", "l_public": "dépôt public : direct",
             "l_check": "vérifie", "l_token": "jeton",
-            "legend": {"green": "Artefacts signés", "blue": "Relais", "gray": "Composant"},
+            "legend": {"green": "Artefacts signés", "accent": "Relais", "gray": "Composant"},
             "line": "Flux", "dash": "Cas du dépôt public",
         },
         {
@@ -72,7 +72,7 @@ T = {
             "app": ("Installed app", "updater plugin", "public key"),
             "l_build": "builds", "l_draft": "draft → published", "l_public": "public repo: direct",
             "l_check": "checks", "l_token": "token",
-            "legend": {"green": "Signed artifacts", "blue": "Relay", "gray": "Component"},
+            "legend": {"green": "Signed artifacts", "accent": "Relay", "gray": "Component"},
             "line": "Flow", "dash": "Public repo case",
         },
     ),
@@ -87,7 +87,7 @@ def builders(node, page):
     <div class="group-label" style="grid-column:1;grid-row:1">{L("file-cog")}{t["files"]}</div>
     <div class="group-label" style="grid-column:3;grid-row:1">{t["gen"]}</div>
     <div class="group-label" style="grid-column:5/7;grid-row:1">{L("square-terminal")}{t["result"]}</div>
-{node("profile", "k-green fill tall", 1, 2, L("file"), t["profile"])}{node("user", "k-green fill tall", 1, 3, L("file-code"), t["user"])}{node("cortx", "k-blue fill tall", 3, "2/4", L("wand-sparkles"), t["cortx"])}{node("prompt", "tall", 5, 2, L("chevron-right"), t["prompt"])}{node("aliases", "tall", 6, 2, L("terminal"), t["aliases"])}{node("zoxide", "tall", 5, 3, L("folder-search"), t["zoxide"])}{node("integ", "tall", 6, 3, L("panels-top-left"), t["integ"])}'''
+{node("profile", "k-green fill tall", 1, 2, L("file"), t["profile"])}{node("user", "k-green fill tall", 1, 3, L("file-code"), t["user"])}{node("cortx", "k-accent fill tall", 3, "2/4", L("wand-sparkles"), t["cortx"])}{node("prompt", "tall", 5, 2, L("chevron-right"), t["prompt"])}{node("aliases", "tall", 6, 2, L("terminal"), t["aliases"])}{node("zoxide", "tall", 5, 3, L("folder-search"), t["zoxide"])}{node("integ", "tall", 6, 3, L("panels-top-left"), t["integ"])}'''
         links = [f'["profile", "user", {{ label: "{t["l_load"]}" }}]', f'["user", "cortx", {{ label: "{t["l_run"]}" }}]',
                  '["cortx", "res"]']
         return page(t, 1180, "220px 64px 220px 64px 210px 210px", "22px 96px 96px 8px", inner, links,
@@ -100,7 +100,7 @@ def builders(node, page):
     <div class="group-label" style="grid-column:1/3;grid-row:1">{L("laptop")}{t["pc"]}</div>
     <div class="group-label" style="grid-column:5;grid-row:1">{LOGO("1password")}{t["op"]}</div>
     <div class="group-label" style="grid-column:7;grid-row:1">{LOGO("github")}{t["gh"]}</div>
-{node("commit", "k-blue fill tall", 1, 2, LOGO("git"), t["commit"])}{node("sign", "tall", 3, 2, L("pen-line"), t["sign"])}{node("push", "k-blue fill tall", 1, 3, LOGO("git"), t["push"])}{node("ssh", "tall", 3, 3, L("terminal"), t["ssh"])}{node("agent", "tall", 5, "2/4", L("key-round"), t["agent"])}{node("vault", "k-green fill tall", 5, 5, L("lock"), t["vault"])}{node("repo", "tall", 7, "2/4", L("git-branch"), t["repo"])}'''
+{node("commit", "k-accent fill tall", 1, 2, LOGO("git"), t["commit"])}{node("sign", "tall", 3, 2, L("pen-line"), t["sign"])}{node("push", "k-accent fill tall", 1, 3, LOGO("git"), t["push"])}{node("ssh", "tall", 3, 3, L("terminal"), t["ssh"])}{node("agent", "tall", 5, "2/4", L("key-round"), t["agent"])}{node("vault", "k-green fill tall", 5, 5, L("lock"), t["vault"])}{node("repo", "tall", 7, "2/4", L("git-branch"), t["repo"])}'''
         links = [f'["commit", "sign", {{ label: "{t["l_sign"]}" }}]', '["push", "ssh"]',
                  '["sign", "agent"]', f'["ssh", "agent", {{ label: "{t["l_pipe"]}" }}]',
                  f'["agent", "vault", {{ dash: true, label: "{t["l_key"]}" }}]',
@@ -115,7 +115,7 @@ def builders(node, page):
     <div class="group-label" style="grid-column:1/3;grid-row:1">{LOGO("github")}{t["ci"]}</div>
     <div class="group-label" style="grid-column:5;grid-row:5">{L("shield")}{t["relay"]}</div>
     <div class="group-label" style="grid-column:7;grid-row:1">{L("monitor")}{t["user"]}</div>
-{node("tag", "tall", 1, 2, L("tag"), t["tag"])}{node("action", "tall", 3, 2, L("workflow"), t["action"])}{node("release", "k-green fill tall", 5, 2, L("package"), t["release"])}{node("proxy", "k-blue fill tall", 5, 6, L("server"), t["proxy"])}{node("app", "tall", 7, 2, L("app-window"), t["app"])}'''
+{node("tag", "tall", 1, 2, L("tag"), t["tag"])}{node("action", "tall", 3, 2, L("workflow"), t["action"])}{node("release", "k-green fill tall", 5, 2, L("package"), t["release"])}{node("proxy", "k-accent fill tall", 5, 6, L("server"), t["proxy"])}{node("app", "tall", 7, 2, L("app-window"), t["app"])}'''
         links = [f'["tag", "action"]', f'["action", "release", {{ label: "{t["l_build"]}" }}]',
                  f'["release", "app", {{ dash: true, label: "{t["l_public"]}" }}]',
                  f'["proxy", "release", {{ fromAt: .9, toAt: .9, label: "{t["l_token"]}" }}]',

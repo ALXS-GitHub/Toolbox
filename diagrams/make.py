@@ -1,11 +1,16 @@
-"""Builds the diagram sources (one HTML per diagram and language) from the `diagrams` skill template.
+"""Builds the diagram sources (one HTML per diagram and language) from the template of Zinc's `diagrams` skill,
+in the style of the site (Autocollant: `STYLE` below, the same as `data-style` in frontend/src/theme/Root).
 
     python diagrams/make.py [name…]   # every diagram, or only the named ones
 
 For each diagram and language it writes the source HTML next to this script (<name>.<lang>.html), then
 renders it with the skill (`render.py --figure`, light and dark) into assets/diagrams/: English at the root,
 French in fr/. Texts live in T, layouts in the builder functions (one per diagram).
+
+The skill comes with the Zinc plugin. It is looked for in $DIAGRAMS_SKILL, then in the plugins of Claude Code,
+then in a clone of the Zinc repository next to this one.
 """
+import os
 import re
 import subprocess
 import sys
@@ -13,7 +18,37 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "assets" / "diagrams"
-SKILL = Path.home() / ".claude" / "skills" / "diagrams"
+STYLE = "autocollant"
+
+
+# Three adjustments of the Autocollant diagram sheet, for the diagrams of this site (settings block of the template):
+# - near-black logos (GitHub, Vercel, Roblox) on the ink label of a zone are drawn light, and the reverse in dark;
+# - the links are drawn over the blocks, so that an arrowhead is not hidden by the accent slice of a highlighted one;
+# - YouTube's pure red is not a dark logo: the dark mode must not invert it.
+SETTINGS = """<style>
+  .group-label img.logo-dark { filter: invert(1) brightness(1.6); }
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-mode="light"]) .group-label img.logo-dark { filter: none; }
+  }
+  @media screen { :root[data-mode="dark"] .group-label img.logo-dark { filter: none; } }
+  img[data-logo="si:youtube"] { filter: none !important; }
+  svg.wires { z-index: 4; }
+</style>
+</head>"""
+
+
+def find_skill():
+    places = [Path(os.environ["DIAGRAMS_SKILL"])] if os.environ.get("DIAGRAMS_SKILL") else []
+    places += sorted((Path.home() / ".claude" / "plugins").glob("**/zinc/**/skills/diagrams"), reverse=True)
+    places.append(HERE.parent.parent / "Zinc" / "plugin" / "skills" / "diagrams")
+    for p in places:
+        if (p / "assets" / "design" / "schemas" / f"{STYLE}.css").exists():
+            return p
+    sys.exit("make.py: Zinc's `diagrams` skill was not found. Install the Zinc plugin, clone the Zinc repository "
+             "next to this one, or set DIAGRAMS_SKILL to the folder of the skill.")
+
+
+SKILL = find_skill()
 TEMPLATE = (SKILL / "templates" / "schema.html").read_text(encoding="utf-8")
 
 T = {
@@ -42,7 +77,7 @@ T = {
             "l_style": "style", "l_render": "rendu",
             "l_push": "commit signé · hook anti-fuite · push",
             "l_zip": "skills en zip · import à la main",
-            "legend": {"blue": "Claude Code", "green": "Données versionnées", "gray": "Composant"},
+            "legend": {"accent": "Claude Code", "green": "Données versionnées", "gray": "Composant"},
             "line": "Appel", "dash": "Chargement · dépendance",
         },
         "en": {
@@ -69,7 +104,7 @@ T = {
             "l_style": "style", "l_render": "renders",
             "l_push": "signed commit · leak hook · push",
             "l_zip": "skills as zip · manual import",
-            "legend": {"blue": "Claude Code", "green": "Versioned data", "gray": "Component"},
+            "legend": {"accent": "Claude Code", "green": "Versioned data", "gray": "Component"},
             "line": "Call", "dash": "Loading · dependency",
         },
     },
@@ -88,7 +123,7 @@ T = {
             "backup": "Sauvegarde", "backup_node": ("Dépôt git privé", "cortx backup"),
             "note": "Les quatre interfaces partagent les mêmes données",
             "l_gen": "génère", "l_push": "push", "l_default": "par défaut", "l_else": "sans CLI",
-            "legend": {"blue": "Cœur partagé", "green": "Données", "gray": "Composant"},
+            "legend": {"accent": "Cœur partagé", "green": "Données", "gray": "Composant"},
             "line": "Appel", "dash": "Repli · génération · sauvegarde",
         },
         "en": {
@@ -105,7 +140,7 @@ T = {
             "backup": "Backup", "backup_node": ("Private git repo", "cortx backup"),
             "note": "All four interfaces share the same data",
             "l_gen": "generates", "l_push": "push", "l_default": "by default", "l_else": "no CLI",
-            "legend": {"blue": "Shared core", "green": "Data", "gray": "Component"},
+            "legend": {"accent": "Shared core", "green": "Data", "gray": "Component"},
             "line": "Call", "dash": "Fallback · generation · backup",
         },
     },
@@ -133,7 +168,7 @@ def harness_overview(t):
     <div class="node person" id="me" style="grid-column:1;grid-row:5">
       <div class="ico">{lucide("user")}</div><div><b>{t["me"][0]}</b><small>{t["me"][1]}</small></div>
     </div>
-{node("settings", "k-green fill tall", 3, 3, lucide("sliders-horizontal"), t["settings"])}{node("rules", "k-green fill tall", 4, 3, lucide("scroll-text"), t["rules"])}{node("status", "tall", 5, 3, lucide("gauge"), t["status"])}{node("cc", "k-blue fill tall", "3/5", 5, '<img data-logo="si:claude">', t["cc"])}{node("mods", "tall", 3, 7, lucide("puzzle"), t["mods"])}{node("skills", "k-green fill tall", 4, 7, lucide("wand-sparkles"), t["skills"])}{node("design", "k-green fill tall", 4, 9, lucide("palette"), t["design"])}{node("chrome", "tall", 7, 5, '<img data-logo="si:googlechrome">', t["chrome"])}{node("cli", "tall", 7, 7, lucide("terminal"), t["cli"])}{node("render", "tall", 7, 9, lucide("file-output"), t["render"])}    <div class="stack" style="grid-column:9;grid-row:2/11;row-gap:30px">
+{node("settings", "k-green fill tall", 3, 3, lucide("sliders-horizontal"), t["settings"])}{node("rules", "k-green fill tall", 4, 3, lucide("scroll-text"), t["rules"])}{node("status", "tall", 5, 3, lucide("gauge"), t["status"])}{node("cc", "k-accent fill tall", "3/5", 5, '<img data-logo="si:claude">', t["cc"])}{node("mods", "tall", 3, 7, lucide("puzzle"), t["mods"])}{node("skills", "k-green fill tall", 4, 7, lucide("wand-sparkles"), t["skills"])}{node("design", "k-green fill tall", 4, 9, lucide("palette"), t["design"])}{node("chrome", "tall", 7, 5, '<img data-logo="si:googlechrome">', t["chrome"])}{node("cli", "tall", 7, 7, lucide("terminal"), t["cli"])}{node("render", "tall", 7, 9, lucide("file-output"), t["render"])}    <div class="stack" style="grid-column:9;grid-row:2/11;row-gap:30px">
       <div class="box" id="github">
         <div class="group-label"><img data-logo="si:github">{t["github"]}</div>
 {node("repo", "k-green fill", "auto", "auto", lucide("git-branch"), t["repo"], "min-height:96px")}      </div>
@@ -161,7 +196,7 @@ def harness_overview(t):
   ["cc-zone", "github", {{ from: "t", to: "t", detour: 22, label: "{t["l_push"]}" }}],
   ["cc-zone", "claudeai", {{ from: "b", to: "b", detour: 18, label: "{t["l_zip"]}" }}],
 ];
-const LEGEND = {{ blocks: {{ blue: "{t["legend"]["blue"]}", green: "{t["legend"]["green"]}", gray: "{t["legend"]["gray"]}" }}, line: "{t["line"]}", dash: "{t["dash"]}" }};'''
+const LEGEND = {{ blocks: {{ accent: "{t["legend"]["accent"]}", green: "{t["legend"]["green"]}", gray: "{t["legend"]["gray"]}" }}, line: "{t["line"]}", dash: "{t["dash"]}" }};'''
     return body, links
 
 
@@ -181,7 +216,7 @@ def cortx_architecture(t):
     <div class="node person" id="agents" style="grid-column:3;grid-row:1">
       <div class="ico">{lucide("bot")}</div><div><b>{t["agents"][0]}</b><small>{t["agents"][1]}</small></div>
     </div>
-{node("gui", "tall", 1, 4, lucide("app-window"), t["gui"])}{node("tui", "tall", 2, 4, lucide("square-terminal"), t["tui"])}{node("cli", "tall", 3, 4, lucide("terminal"), t["cli"])}{node("mcp", "tall", 4, 4, lucide("plug"), t["mcp"])}{node("proc", "tall", 1, 6, lucide("activity"), t["proc"])}{node("core", "k-blue fill tall", "2/4", 6, '<img data-logo="si:rust">', t["core"])}{node("init", "tall", 4, 6, lucide("wand-sparkles"), t["init"])}{node("data", "k-green fill tall", 2, 8, lucide("database"), t["data"])}    <div class="note plain" style="grid-column:3/5;grid-row:9;align-self:end">{t["note"]}</div>
+{node("gui", "tall", 1, 4, lucide("app-window"), t["gui"])}{node("tui", "tall", 2, 4, lucide("square-terminal"), t["tui"])}{node("cli", "tall", 3, 4, lucide("terminal"), t["cli"])}{node("mcp", "tall", 4, 4, lucide("plug"), t["mcp"])}{node("proc", "tall", 1, 6, lucide("activity"), t["proc"])}{node("core", "k-accent fill tall", "2/4", 6, '<img data-logo="si:rust">', t["core"])}{node("init", "tall", 4, 6, lucide("wand-sparkles"), t["init"])}{node("data", "k-green fill tall", 2, 8, lucide("database"), t["data"])}    <div class="note plain" style="grid-column:3/5;grid-row:9;align-self:end">{t["note"]}</div>
     <div class="stack" style="grid-column:6;grid-row:3/9;row-gap:30px;align-content:end">
       <div class="box" id="shells">
         <div class="group-label">{lucide("terminal")}{t["shells"]}</div>
@@ -209,7 +244,7 @@ def cortx_architecture(t):
   ["init", "sh", {{ dash: true, label: "{t["l_gen"]}" }}],
   ["data", "repo", {{ dash: true, label: "{t["l_push"]}" }}],
 ];
-const LEGEND = {{ blocks: {{ blue: "{t["legend"]["blue"]}", green: "{t["legend"]["green"]}", gray: "{t["legend"]["gray"]}" }}, line: "{t["line"]}", dash: "{t["dash"]}" }};'''
+const LEGEND = {{ blocks: {{ accent: "{t["legend"]["accent"]}", green: "{t["legend"]["green"]}", gray: "{t["legend"]["gray"]}" }}, line: "{t["line"]}", dash: "{t["dash"]}" }};'''
     return body, links
 
 
@@ -231,7 +266,8 @@ BUILDERS.update(setup.builders(node, harness.page))
 
 def make(name, lang):
     body, links = BUILDERS[name](T[name][lang])
-    html = TEMPLATE.replace('lang="fr"', f'lang="{lang}"', 1)
+    html = TEMPLATE.replace('lang="fr"', f'lang="{lang}" data-style="{STYLE}"', 1)
+    html = re.sub(r"<style>(?:(?!</style>).)*</style>\s*</head>", lambda m: SETTINGS, html, count=1, flags=re.S)
     html = re.sub(r"<title>.*?</title>", f"<title>{T[name][lang]['title']}</title>", html, count=1)
     html = re.sub(r"  <h1>.*?  <div class=\"legend\" data-auto></div>\n", lambda m: body, html, count=1, flags=re.S)
     html = re.sub(r"const LINKS = \[.*?\];\nconst LEGEND = .*?;\n", lambda m: links + "\n", html, count=1, flags=re.S)

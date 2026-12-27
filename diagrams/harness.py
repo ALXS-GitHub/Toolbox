@@ -15,7 +15,7 @@ T = {
             "repo": ("Dépôt de config", "historique signé"),
             "blocked": ("Commit bloqué", "le problème est affiché"),
             "l_add": "git add", "l_commit": "git commit", "l_ok": "OK", "l_push": "push SSH", "l_ko": "sinon",
-            "legend": {"green": "Données", "blue": "Garde-fou", "rose": "Refus", "gray": "Étape"},
+            "legend": {"green": "Données", "accent": "Garde-fou", "rose": "Refus", "gray": "Étape"},
         },
         "en": {
             "title": "Committing the configuration",
@@ -27,7 +27,7 @@ T = {
             "repo": ("Config repo", "signed history"),
             "blocked": ("Commit blocked", "the problem is shown"),
             "l_add": "git add", "l_commit": "git commit", "l_ok": "OK", "l_push": "SSH push", "l_ko": "otherwise",
-            "legend": {"green": "Data", "blue": "Guardrail", "rose": "Rejection", "gray": "Step"},
+            "legend": {"green": "Data", "accent": "Guardrail", "rose": "Rejection", "gray": "Step"},
         },
     },
     "harness-design": {
@@ -43,7 +43,7 @@ T = {
             "chrome": ("Navigateur", "sans interface", "Chrome · Edge"),
             "html": ("HTML", "autonome · hors ligne"), "pdf": ("PDF", "A4 paginé"), "png": ("PNG", "relecture · figures"),
             "l_copy": "copie", "l_render": "rendu",
-            "legend": {"green": "Source du design", "blue": "Script", "gray": "Composant"},
+            "legend": {"green": "Source du design", "accent": "Script", "gray": "Composant"},
         },
         "en": {
             "title": "The document pipeline",
@@ -57,7 +57,7 @@ T = {
             "chrome": ("Browser", "headless", "Chrome · Edge"),
             "html": ("HTML", "standalone · offline"), "pdf": ("PDF", "paginated A4"), "png": ("PNG", "review · figures"),
             "l_copy": "copy", "l_render": "render",
-            "legend": {"green": "Design source", "blue": "Script", "gray": "Component"},
+            "legend": {"green": "Design source", "accent": "Script", "gray": "Component"},
         },
     },
     "harness-claudeai": {
@@ -70,7 +70,7 @@ T = {
             "imported": ("Skill importé", "web · mobile · desktop"),
             "synced": ("Copie locale", "skills/synced"),
             "l_zip": "zip", "l_import": "import à la main", "l_off": "synchro coupée",
-            "legend": {"green": "Source", "blue": "Script", "amber dashed": "Désactivé", "gray": "Composant"},
+            "legend": {"green": "Source", "accent": "Script", "amber dashed": "Désactivé", "gray": "Composant"},
         },
         "en": {
             "title": "Skills to claude.ai",
@@ -81,7 +81,7 @@ T = {
             "imported": ("Imported skill", "web · mobile · desktop"),
             "synced": ("Local copy", "skills/synced"),
             "l_zip": "zip", "l_import": "manual import", "l_off": "sync turned off",
-            "legend": {"green": "Source", "blue": "Script", "amber dashed": "Turned off", "gray": "Component"},
+            "legend": {"green": "Source", "accent": "Script", "amber dashed": "Turned off", "gray": "Component"},
         },
     },
     "harness-tickets": {
@@ -96,7 +96,7 @@ T = {
             "api": ("Base et API", "règles d'accès", "par utilisateur"),
             "mcp": ("Serveur MCP", "OAuth"),
             "l_default": "par défaut", "l_watch": "relit", "l_oauth": "sans shell",
-            "legend": {"blue": "Chemin par défaut", "green": "Données", "gray": "Composant"},
+            "legend": {"accent": "Chemin par défaut", "green": "Données", "gray": "Composant"},
             "line": "Appel", "dash": "Observation · repli",
         },
         "en": {
@@ -110,7 +110,7 @@ T = {
             "api": ("Database and API", "access rules", "per user"),
             "mcp": ("MCP server", "OAuth"),
             "l_default": "by default", "l_watch": "reads", "l_oauth": "no shell",
-            "legend": {"blue": "Default path", "green": "Data", "gray": "Component"},
+            "legend": {"accent": "Default path", "green": "Data", "gray": "Component"},
             "line": "Call", "dash": "Watching · fallback",
         },
     },
@@ -141,7 +141,7 @@ def builders(node):
     <div class="group" id="gh" style="grid-column:9;grid-row:1/3"></div>
     <div class="group-label" style="grid-column:1/4;grid-row:1">{L("laptop")}{t["zone"]}</div>
     <div class="group-label" style="grid-column:9;grid-row:1">{LOGO("github")}{t["remote"]}</div>
-{node("files", "k-green fill tall", 1, 2, L("files"), t["files"])}{node("allow", "tall", 3, 2, L("list-checks"), t["allow"])}{node("hook", "k-blue fill tall", 5, 2, L("shield-check"), t["hook"])}{node("sign", "tall", 7, 2, L("key-round"), t["sign"])}{node("repo", "k-green fill tall", 9, 2, L("git-branch"), t["repo"])}{node("blocked", "k-rose fill tall", 5, 4, L("octagon-x"), t["blocked"])}'''
+{node("files", "k-green fill tall", 1, 2, L("files"), t["files"])}{node("allow", "tall", 3, 2, L("list-checks"), t["allow"])}{node("hook", "k-accent fill tall", 5, 2, L("shield-check"), t["hook"])}{node("sign", "tall", 7, 2, L("key-round"), t["sign"])}{node("repo", "k-green fill tall", 9, 2, L("git-branch"), t["repo"])}{node("blocked", "k-rose fill tall", 5, 4, L("octagon-x"), t["blocked"])}'''
         links = [f'["files", "allow", {{ label: "{t["l_add"]}" }}]',
                  f'["allow", "hook", {{ label: "{t["l_commit"]}" }}]',
                  f'["hook", "sign", {{ label: "{t["l_ok"]}" }}]',
@@ -157,7 +157,7 @@ def builders(node):
     <div class="group-label" style="grid-column:1;grid-row:1">{t["src"]}</div>
     <div class="group-label" style="grid-column:5;grid-row:1">{t["skills"]}</div>
     <div class="group-label" style="grid-column:11;grid-row:1">{t["out"]}</div>
-{node("vars", "k-green fill tall", 1, "2/4", L("palette"), t["vars"])}{node("comp", "k-green fill tall", 1, "4/6", L("component"), t["comp"])}{node("build", "k-blue fill tall", 3, "2/6", L("hammer"), t["build"])}{node("documents", "tall", 5, 2, L("file-text"), t["documents"])}{node("pages", "tall", 5, 3, L("layout-template"), t["pages"])}{node("docsite", "tall", 5, 4, L("book-open"), t["docsite"])}{node("diagrams", "tall", 5, 5, L("workflow"), t["diagrams"])}{node("render", "k-blue fill tall", 7, "2/6", L("wand-sparkles"), t["render"])}{node("chrome", "tall", 9, "2/6", L("app-window"), t["chrome"])}{node("html", "tall", 11, "2/4", L("code-xml"), t["html"])}{node("pdf", "tall", 11, 4, L("file-type"), t["pdf"])}{node("png", "tall", 11, 5, L("image"), t["png"])}'''
+{node("vars", "k-green fill tall", 1, "2/4", L("palette"), t["vars"])}{node("comp", "k-green fill tall", 1, "4/6", L("component"), t["comp"])}{node("build", "k-accent fill tall", 3, "2/6", L("hammer"), t["build"])}{node("documents", "tall", 5, 2, L("file-text"), t["documents"])}{node("pages", "tall", 5, 3, L("layout-template"), t["pages"])}{node("docsite", "tall", 5, 4, L("book-open"), t["docsite"])}{node("diagrams", "tall", 5, 5, L("workflow"), t["diagrams"])}{node("render", "k-accent fill tall", 7, "2/6", L("wand-sparkles"), t["render"])}{node("chrome", "tall", 9, "2/6", L("app-window"), t["chrome"])}{node("html", "tall", 11, "2/4", L("code-xml"), t["html"])}{node("pdf", "tall", 11, 4, L("file-type"), t["pdf"])}{node("png", "tall", 11, 5, L("image"), t["png"])}'''
         links = ['["vars", "build"]', '["comp", "build"]',
                  f'["build", "sk", {{ label: "{t["l_copy"]}" }}]', '["sk", "render"]',
                  f'["render", "chrome", {{ label: "{t["l_render"]}" }}]', '["chrome", "out"]']
@@ -169,7 +169,7 @@ def builders(node):
     <div class="group" id="ai" style="grid-column:7;grid-row:1/5"></div>
     <div class="group-label" style="grid-column:1/4;grid-row:1">{L("git-branch")}{t["repo"]}</div>
     <div class="group-label" style="grid-column:7;grid-row:1">{LOGO("claude")}{t["ai"]}</div>
-{node("skill", "k-green fill tall", 1, 2, L("folder-code"), t["skill"])}{node("pack", "k-blue fill tall", 3, 2, L("package"), t["pack"])}{node("zip", "tall", 5, 2, L("file-archive"), t["zip"])}{node("imported", "tall", 7, 2, L("wand-sparkles"), t["imported"])}{node("synced", "k-amber fill dashed tall", 7, 4, L("refresh-cw-off"), t["synced"])}'''
+{node("skill", "k-green fill tall", 1, 2, L("folder-code"), t["skill"])}{node("pack", "k-accent fill tall", 3, 2, L("package"), t["pack"])}{node("zip", "tall", 5, 2, L("file-archive"), t["zip"])}{node("imported", "tall", 7, 2, L("wand-sparkles"), t["imported"])}{node("synced", "k-amber fill dashed tall", 7, 4, L("refresh-cw-off"), t["synced"])}'''
         links = ['["skill", "pack"]', f'["pack", "zip", {{ label: "{t["l_zip"]}" }}]',
                  f'["zip", "imported", {{ label: "{t["l_import"]}" }}]',
                  f'["imported", "synced", {{ dash: true, label: "{t["l_off"]}" }}]']
@@ -186,7 +186,7 @@ def builders(node):
     <div class="node person" id="me" style="grid-column:1;grid-row:2">
       <div class="ico">{L("user")}</div><div><b>{t["me"][0]}</b><small>{t["me"][1]}</small></div>
     </div>
-{node("skill", "tall", 3, 2, L("wand-sparkles"), t["skill"])}{node("cli", "k-blue fill tall", 5, 2, L("terminal"), t["cli"])}{node("mods", "tall", 5, 4, L("puzzle"), t["mods"])}{node("connector", "tall", 5, 7, LOGO("claude"), t["connector"])}{node("api", "k-green fill tall", 7, 2, L("database"), t["api"])}{node("mcp", "tall", 7, 7, L("plug"), t["mcp"])}'''
+{node("skill", "tall", 3, 2, L("wand-sparkles"), t["skill"])}{node("cli", "k-accent fill tall", 5, 2, L("terminal"), t["cli"])}{node("mods", "tall", 5, 4, L("puzzle"), t["mods"])}{node("connector", "tall", 5, 7, LOGO("claude"), t["connector"])}{node("api", "k-green fill tall", 7, 2, L("database"), t["api"])}{node("mcp", "tall", 7, 7, L("plug"), t["mcp"])}'''
         links = ['["me", "skill"]', f'["skill", "cli", {{ label: "{t["l_default"]}" }}]',
                  f'["mods", "cli", {{ dash: true, label: "{t["l_watch"]}" }}]', '["cli", "api"]',
                  f'["connector", "mcp", {{ dash: true, label: "{t["l_oauth"]}" }}]', '["mcp", "api"]']
